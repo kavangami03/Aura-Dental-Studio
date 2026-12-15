@@ -5,9 +5,9 @@ import { CaseFigure } from "@/components/cases/case-figure";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
-const featured = ["makeover-10", "crown-1", "makeover-8"] as const;
+const featured = ["makeover-10", "crown-1", "makeover-8", "full-arch-5"] as const;
 
-/** Three real patients side by side (same 4:5 face crop), then case counts by treatment. */
+/** Four real patients side by side (same 4:5 face crop), then case counts by treatment. */
 export function SmileResults() {
   const counts = cases.reduce<Partial<Record<CaseCategory, number>>>((acc, c) => {
     acc[c.category] = (acc[c.category] ?? 0) + 1;
@@ -28,13 +28,13 @@ export function SmileResults() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-3 gap-grid max-bp992:grid-cols-2 max-bp576:grid-cols-1">
+        <div className="mt-14 grid grid-cols-4 gap-grid max-bp1200:grid-cols-2 max-bp576:grid-cols-1">
           {featured.map((id, i) => (
             <CaseFigure
               key={id}
               item={caseById(id)}
-              sizes="(max-width: 575px) 92vw, (max-width: 991px) 46vw, 30vw"
-              className={i === 2 ? "max-bp992:hidden" : i === 1 ? "max-bp576:hidden" : undefined}
+              sizes="(max-width: 575px) 92vw, (max-width: 1199px) 46vw, 23vw"
+              className={i > 1 ? "max-bp576:hidden" : undefined}
             />
           ))}
         </div>

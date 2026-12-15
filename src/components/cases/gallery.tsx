@@ -41,12 +41,12 @@ export function Gallery({ items }: { items: SmileCase[] }) {
       <p className="sr-only" aria-live="polite">
         Showing {shown.length} cases
       </p>
-      <div className="mt-10 columns-3 gap-grid max-bp992:columns-2 max-bp576:columns-1">
+      <div className="mt-10 columns-4 gap-grid max-bp1400:columns-3 max-bp992:columns-2 max-bp576:columns-1">
         {shown.map((item) => (
           <CaseFigure
             key={item.id}
             item={item}
-            sizes="(max-width: 575px) 92vw, (max-width: 991px) 46vw, 30vw"
+            sizes="(max-width: 575px) 92vw, (max-width: 991px) 46vw, (max-width: 1399px) 30vw, 23vw"
             className="mb-[var(--spacing-grid)] break-inside-avoid"
           />
         ))}

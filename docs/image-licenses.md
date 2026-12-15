@@ -31,7 +31,7 @@
 
 | File | Used on | Source photo page | Library | Photographer | Added |
 |---|---|---|---|---|---|
-| stock/home-consultation.jpg | Home hero | https://www.pexels.com/photo/3845983/ | Pexels | see source page | 2026-12-15 |
+| stock/home-consultation.jpg | Home + Meet the Dentists, "Your first visit" panel (cropped to exclude equipment logo) | https://www.pexels.com/photo/3845983/ | Pexels | see source page | 2026-12-15 |
 | stock/about-consultation.jpg | About page hero | https://www.pexels.com/photo/4269204/ | Pexels | see source page | 2026-12-15 |
 | stock/services-team-treatment.jpg | Our Services hero | https://www.pexels.com/photo/3845735/ | Pexels | see source page | 2026-12-15 |
 | stock/family-child-checkup.jpg | Family Dentistry hero | https://www.pexels.com/photo/12917374/ | Pexels | see source page | 2026-12-15 |
