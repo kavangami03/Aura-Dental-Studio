@@ -184,7 +184,10 @@ export function Treatments() {
             </span>
           </Link>
 
-          <div className="col-span-8 grid grid-cols-3 gap-grid max-bp1200:col-span-12 max-bp992:grid-cols-2 max-bp576:gap-3">
+          <div
+            data-reveal-stagger
+            className="col-span-8 grid grid-cols-3 gap-grid max-bp1200:col-span-12 max-bp992:grid-cols-2 max-bp576:gap-3"
+          >
             {tiles.map((t) => (
               <Card
                 key={t.href}

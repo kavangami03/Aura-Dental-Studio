@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Phone, TriangleAlert } from "lucide-react";
-import emergencyToothache from "@/assets/images/stock/emergency-toothache.jpg";
+import { ArrowRight, Phone, Plus, TriangleAlert } from "lucide-react";
 import { site } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { FaqKeepOpen } from "@/components/page/faq-keep-open";
 
 /** First-aid guidance quoted from the practice's emergency dentistry page. */
 const tips = [
@@ -22,53 +21,49 @@ const tips = [
   },
 ];
 
+/**
+ * Emergency: an "emergency ticket" on the navy band. A cream ticket split by dashed tear lines
+ * with cut-out notches: pulsing call button | message + big number | first-aid tips (expand on
+ * tap: one always open, smooth height; same behaviour as the FAQ). The 911 note sits under the ticket. Stacks into a vertical ticket on phones.
+ */
 export function EmergencyBand() {
   return (
-    <section className="deco deco-marks section-sm">
+    <section className="section-sm theme-brand">
       <div className="container-site">
-        <div className="grid grid-cols-12 overflow-hidden rounded-card border border-line bg-surface">
-          <div className="relative col-span-4 min-h-[22rem] max-bp1200:col-span-5 max-bp992:col-span-12 max-bp992:aspect-[16/9] max-bp992:min-h-0">
-            <Image
-              src={emergencyToothache}
-              alt="Woman holding her cheek because of a painful tooth"
-              fill
-              placeholder="blur"
-              sizes="(max-width: 991px) 92vw, 34vw"
-              className="object-cover"
-              style={{ objectPosition: "50% 30%" }}
-            />
+        <div className="grid grid-cols-[minmax(0,0.75fr)_auto_minmax(0,1.6fr)_auto_minmax(0,1.25fr)] rounded-card bg-canvas theme-light max-bp992:grid-cols-1">
+          <div className="flex flex-col items-center justify-center gap-5 p-[clamp(1.5rem,1rem+1.5vw,2.5rem)] text-center max-bp992:flex-row max-bp992:justify-start max-bp992:text-left">
+            <a
+              href={site.phoneHref}
+              aria-label={`Call ${site.contact.phone}`}
+              className="pulse-ring flex size-[clamp(4.5rem,3.5rem+2.5vw,6.5rem)] shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-300 hover:scale-105"
+            >
+              <Phone aria-hidden className="size-[42%]" />
+            </a>
+            <p className="type-eyebrow">
+              Tap to call
+              <span className="mt-1 block font-sans text-small font-normal tracking-normal text-copy normal-case">
+                Talk through your symptoms
+              </span>
+            </p>
           </div>
 
-          <div className="col-span-8 p-[clamp(1.5rem,1rem+2.5vw,3.5rem)] max-bp1200:col-span-7 max-bp992:col-span-12">
+          <div aria-hidden className="ticket-perf" />
+
+          <div className="p-[clamp(1.5rem,1rem+2vw,3rem)]">
             <Eyebrow>Dental emergencies</Eyebrow>
-            <h2 className="mt-5 type-h2">
+            <h2 className="mt-4 type-h3">
               Tooth pain or a broken tooth? <em>Call us first</em>
             </h2>
-            <p className="mt-5 max-w-[46rem] type-body">
-              Severe pain, a broken tooth, a lost restoration or swelling may need prompt
-              assessment. Call {site.contact.phone} to talk through your symptoms and current
-              appointment availability.
-            </p>
-
-            <ul className="mt-8 grid grid-cols-3 gap-x-8 gap-y-6 border-t border-line pt-8 max-bp1200:grid-cols-1">
-              {tips.map((t) => (
-                <li key={t.title}>
-                  <h3 className="text-h6 font-semibold text-ink">{t.title}</h3>
-                  <p className="mt-2 type-small">{t.text}</p>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-8 flex items-start gap-3 rounded-[0.875rem] bg-surface-2 p-4 text-small text-ink">
-              <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-eyebrow" />
-              Trouble breathing or swallowing, uncontrolled bleeding, or fast-spreading swelling
-              needs emergency medical care: call 911 or go to the nearest emergency room.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button href={site.phoneHref} size="lg">
+            <a
+              href={site.phoneHref}
+              className="mt-4 block font-display text-h2 leading-tight text-primary underline-offset-[6px] hover:underline"
+            >
+              {site.contact.phone}
+            </a>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button href={site.phoneHref}>
                 <Phone aria-hidden />
-                Call {site.contact.phone}
+                Call now
               </Button>
               <Link
                 href="/emergency-dentist"
@@ -78,7 +73,42 @@ export function EmergencyBand() {
               </Link>
             </div>
           </div>
+
+          <div aria-hidden className="ticket-perf" />
+
+          <div className="flex flex-col justify-center p-[clamp(1.5rem,1rem+2vw,3rem)]">
+            <p className="type-eyebrow">First aid while you call</p>
+            <ul id="first-aid" className="mt-4 border-t border-line-strong">
+              {tips.map((t, i) => (
+                <li key={t.title} className="border-b border-line-strong">
+                  <details name="first-aid" open={i === 0} className="group faq-item">
+                    <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 py-3 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                      <span
+                        aria-hidden
+                        className="w-5 shrink-0 font-display font-normal text-heading-em italic"
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="flex-1">{t.title}</span>
+                      <Plus
+                        aria-hidden
+                        className="size-4 shrink-0 text-eyebrow transition-transform duration-300 group-open:rotate-45"
+                      />
+                    </summary>
+                    <p className="faq-answer pb-4 pl-8 type-body">{t.text}</p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+            <FaqKeepOpen id="first-aid" />
+          </div>
         </div>
+
+        <p className="mt-6 flex items-start justify-center gap-3 text-center text-small text-ink max-bp576:justify-start max-bp576:text-left max-bp576:text-body">
+          <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
+          Trouble breathing or swallowing, uncontrolled bleeding, or fast-spreading swelling needs
+          emergency medical care: call 911 or go to the nearest emergency room.
+        </p>
       </div>
     </section>
   );

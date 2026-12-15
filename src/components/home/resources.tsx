@@ -61,7 +61,7 @@ export function Resources() {
           </Link>
         </div>
 
-        <ul className="mt-14 grid grid-cols-3 gap-grid max-bp992:grid-cols-1">
+        <ul data-reveal-stagger className="mt-14 grid grid-cols-3 gap-grid max-bp992:grid-cols-1">
           {items.map((it) => (
             <li key={it.href}>
               <Link

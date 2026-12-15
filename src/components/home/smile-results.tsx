@@ -28,7 +28,10 @@ export function SmileResults() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-4 gap-grid max-bp1200:grid-cols-2 max-bp576:grid-cols-1">
+        <div
+          data-reveal-stagger
+          className="mt-14 grid grid-cols-4 gap-grid max-bp1200:grid-cols-2 max-bp576:grid-cols-1"
+        >
           {featured.map((id, i) => (
             <CaseFigure
               key={id}

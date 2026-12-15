@@ -49,7 +49,10 @@ export function FirstVisit() {
         </div>
 
         {/* Centred journey: navy numbered stops on one dashed gold line (vertical on phones) */}
-        <ol className="relative mt-16 grid grid-cols-3 gap-grid before:absolute before:top-8 before:right-[calc(100%/6)] before:left-[calc(100%/6)] before:border-t before:border-dashed before:border-accent max-bp992:mt-12 max-bp992:grid-cols-1 max-bp992:gap-0 max-bp992:before:hidden">
+        <ol
+          data-reveal-stagger
+          className="relative mt-16 grid grid-cols-3 gap-grid before:absolute before:top-8 before:right-[calc(100%/6)] before:left-[calc(100%/6)] before:border-t before:border-dashed before:border-accent max-bp992:mt-12 max-bp992:grid-cols-1 max-bp992:gap-0 max-bp992:before:hidden"
+        >
           {steps.map(([title, text], i) => (
             <li
               key={title}

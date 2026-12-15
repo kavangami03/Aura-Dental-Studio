@@ -779,3 +779,107 @@
     transform: translateY(2px);
   }
 }
+
+/* Light tone inside a dark section (e.g. the emergency ticket on the navy band): restores the
+   base semantic roles. Sets no background: the element brings its own. */
+@utility theme-light {
+  --color-canvas: #f8f6f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f0ed;
+  --color-ink: #0f0d0a;
+  --color-copy: #48443f;
+  --color-muted: #5e5a55;
+  --color-line: #e3e1dd;
+  --color-line-strong: #cdcac5;
+  --color-link: #153b60;
+  --color-eyebrow: #6f5839;
+  --color-heading-em: #3e5f80;
+  --color-primary: #153b60;
+  --color-primary-hover: #152434;
+  --color-on-primary: #ffffff;
+  --color-ring: #638fb8;
+  color: var(--color-copy);
+}
+
+@layer components {
+  /* Call button "live" pulse: two soft gold rings expand and fade (transform + opacity only). */
+  .pulse-ring {
+    position: relative;
+    isolation: isolate;
+  }
+  .pulse-ring::before,
+  .pulse-ring::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--color-accent);
+    opacity: 0;
+    animation: pulse-ring 2.8s var(--ease-out-expo) infinite;
+  }
+  .pulse-ring::after {
+    animation-delay: 1.4s;
+  }
+  @keyframes pulse-ring {
+    from {
+      transform: scale(1);
+      opacity: 0.45;
+    }
+    to {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-ring::before,
+    .pulse-ring::after {
+      display: none;
+    }
+  }
+
+  /* Ticket tear line: dashed rule with two notches "cut" in the band colour (--notch).
+     Vertical between ticket parts; horizontal once the ticket stacks (≤991px). */
+  .ticket-perf {
+    --notch-size: 1.75rem;
+    position: relative;
+    align-self: stretch;
+    border-left: 2px dashed color-mix(in oklab, var(--color-brand-900) 22%, transparent);
+  }
+  .ticket-perf::before,
+  .ticket-perf::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    width: var(--notch-size);
+    height: var(--notch-size);
+    border-radius: 50%;
+    background: var(--notch, var(--color-brand-900));
+    translate: -50% 0;
+  }
+  .ticket-perf::before {
+    top: calc(var(--notch-size) / -2);
+  }
+  .ticket-perf::after {
+    bottom: calc(var(--notch-size) / -2);
+  }
+  @media (max-width: 991px) {
+    .ticket-perf {
+      border-left: 0;
+      border-top: 2px dashed color-mix(in oklab, var(--color-brand-900) 22%, transparent);
+    }
+    .ticket-perf::before,
+    .ticket-perf::after {
+      top: -1px;
+      bottom: auto;
+      translate: 0 -50%;
+    }
+    .ticket-perf::before {
+      left: calc(var(--notch-size) / -2);
+    }
+    .ticket-perf::after {
+      left: auto;
+      right: calc(var(--notch-size) / -2);
+    }
+  }
+}

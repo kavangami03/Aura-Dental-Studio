@@ -106,7 +106,10 @@ export function WhyAura() {
           </p>
         </div>
 
-        <div className="mt-[clamp(2.5rem,2rem+2.5vw,4.5rem)] grid grid-cols-12 items-stretch gap-x-grid gap-y-10">
+        <div
+          data-reveal-stagger
+          className="mt-[clamp(2.5rem,2rem+2.5vw,4.5rem)] grid grid-cols-12 items-stretch gap-x-grid gap-y-10"
+        >
           <ul className="col-span-4 flex flex-col justify-between gap-10 max-bp1200:order-2 max-bp1200:col-span-6 max-bp576:col-span-12">
             {left.map((r, i) => (
               <ReasonItem key={r.title} r={r} n={i + 1} />

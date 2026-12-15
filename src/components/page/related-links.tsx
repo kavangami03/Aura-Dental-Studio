@@ -32,7 +32,10 @@ export function RelatedLinks({
           <Eyebrow center>Continue exploring</Eyebrow>
           <h2 className="mt-5 type-h3">Related services &amp; resources</h2>
         </div>
-        <ul className="mt-10 grid grid-cols-4 border-t border-line max-bp1200:grid-cols-2 max-bp576:grid-cols-1">
+        <ul
+          data-reveal-stagger
+          className="mt-10 grid grid-cols-4 border-t border-line max-bp1200:grid-cols-2 max-bp576:grid-cols-1"
+        >
           {items.map((e) => (
             <li key={e.slug} className="border-b border-line">
               <Link

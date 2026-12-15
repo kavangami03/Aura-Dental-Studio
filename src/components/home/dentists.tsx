@@ -35,7 +35,10 @@ export function Dentists({ heading = "h2" }: { heading?: "h2" | "h3" }) {
             Meet our dentists <ArrowRight aria-hidden className="size-4" />
           </Link>
         </div>
-        <ul className="col-span-7 col-start-6 grid grid-cols-2 gap-grid max-bp1024:col-span-12 max-bp1024:col-start-1 max-bp576:grid-cols-1">
+        <ul
+          data-reveal-stagger
+          className="col-span-7 col-start-6 grid grid-cols-2 gap-grid max-bp1024:col-span-12 max-bp1024:col-start-1 max-bp576:grid-cols-1"
+        >
           {site.dentists.map((d) => (
             <li key={d.name} className="flex flex-col">
               <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[var(--radius-arch)] theme-brand">

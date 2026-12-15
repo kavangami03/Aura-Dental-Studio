@@ -37,7 +37,7 @@ export function ServicesIndex({
           <p className="mt-5 max-w-2xl type-body">{text}</p>
         </div>
 
-        <div className="mt-14 grid grid-cols-3 gap-grid max-bp1024:grid-cols-1">
+        <div data-reveal-stagger className="mt-14 grid grid-cols-3 gap-grid max-bp1024:grid-cols-1">
           {keys.map((key, i) => {
             const group = groups.find((g) => g.key === key)!;
             const items = entriesIn(key);
