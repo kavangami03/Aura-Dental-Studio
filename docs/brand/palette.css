@@ -1,0 +1,81 @@
+/* Aura Dental Studio: colour system by kavan-color-fonts (manual). Brand #153b60, accent #b89c73, neutrals: warm. */
+@theme static {
+  /* Brand ramp (exact brand colour at 900) */
+  --color-brand-50: #f2f8fd;
+  --color-brand-100: #e0edf8;
+  --color-brand-200: #c6dcf0;
+  --color-brand-300: #a6c7e4;
+  --color-brand-400: #82abd0;
+  --color-brand-500: #638fb8;
+  --color-brand-600: #4f779d;
+  --color-brand-700: #3e5f80;
+  --color-brand-800: #304a65;
+  --color-brand-900: #153b60;
+  --color-brand-950: #152434;
+
+  /* Accent ramp (exact accent at 400); use on ≤10% of the page */
+  --color-accent-50: #faf6f1;
+  --color-accent-100: #f1eadf;
+  --color-accent-200: #e4d7c4;
+  --color-accent-300: #d3c0a2;
+  --color-accent-400: #b89c73;
+  --color-accent-500: #a1865e;
+  --color-accent-600: #886e49;
+  --color-accent-700: #6f5839;
+  --color-accent-800: #57442b;
+  --color-accent-900: #433420;
+  --color-accent-950: #2c2011;
+
+  /* Neutrals (warm) */
+  --color-gray-50: #fbfaf8;
+  --color-gray-100: #f2f0ed;
+  --color-gray-200: #e3e1dd;
+  --color-gray-300: #cdcac5;
+  --color-gray-400: #a5a19c;
+  --color-gray-500: #78746e;
+  --color-gray-600: #5e5a55;
+  --color-gray-700: #48443f;
+  --color-gray-800: #302d29;
+  --color-gray-900: #1e1b18;
+  --color-gray-950: #0f0d0a;
+
+  /* Semantic roles: use these in components */
+  --color-canvas: #f8f6f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f0ed;
+  --color-ink: #0f0d0a; /* 18.0:1 on canvas */
+  --color-copy: #48443f; /* 8.9:1 on canvas */
+  --color-muted: #5e5a55; /* 6.3:1 on canvas */
+  --color-line: #e3e1dd;
+  --color-line-strong: #cdcac5;
+  --color-primary: #153b60; /* 11.5:1 with on-primary */
+  --color-primary-hover: #152434;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #f2f8fd;
+  --color-primary-ink: #3e5f80;
+  --color-link: #153b60; /* 10.7:1 on canvas */
+  --color-ring: #638fb8;
+  --color-accent: #b89c73;
+  --color-on-accent: #0f0d0a;
+  --color-accent-soft: #faf6f1;
+  --color-accent-ink: #6f5839;
+  --color-success: #1f7a4d;
+  --color-warning: #a15c07;
+  --color-danger: #b42318;
+}
+
+/* Dark tone: put .theme-dark on a section (or on <html> for a dark site) */
+@utility theme-dark {
+  --color-canvas: #0f0d0a;
+  --color-surface: #1e1b18;
+  --color-surface-2: #302d29;
+  --color-ink: #ffffff;
+  --color-copy: #e3e1dd;
+  --color-muted: #a5a19c;
+  --color-line: #302d29;
+  --color-line-strong: #48443f;
+  --color-link: #a6c7e4;
+  background: var(--color-canvas);
+  color: var(--color-copy);
+  color-scheme: dark;
+}

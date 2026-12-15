@@ -1,0 +1,81 @@
+# ─── Dependencies ───────────────────────────────────────────────
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ─── Next.js / build output ─────────────────────────────────────
+/.next/
+/out/
+/build
+/dist
+.turbo
+.vercel
+.netlify
+*.tsbuildinfo
+next-env.d.ts
+
+# ─── Environment & secrets (keep an example file if you add one) ─
+.env*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# ─── Logs & caches ──────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.eslintcache
+.stylelintcache
+.cache/
+*.tmp
+*.temp
+
+# ─── Testing ────────────────────────────────────────────────────
+/coverage
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
+
+# ─── Audit & review output (regenerated on demand) ─────────────
+/responsive-audit
+/perf-audit
+/section-review
+/animation-analysis
+/page-inspect
+/fps-test
+/lighthouse*
+*.report.html
+*.report.json
+/screenshots
+
+# ─── Backups made by tools ─────────────────────────────────────
+*.bak
+*.orig
+*.backup
+*~
+
+# ─── OS files ──────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ─── Editors & local AI tooling ────────────────────────────────
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.claude/settings.local.json

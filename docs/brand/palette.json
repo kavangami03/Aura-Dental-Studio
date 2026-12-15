@@ -1,0 +1,185 @@
+{
+  "name": "Aura Dental Studio",
+  "source": "manual",
+  "primary": "#153b60",
+  "accent": "#b89c73",
+  "neutral": "warm",
+  "brand": {
+    "50": "#f2f8fd",
+    "100": "#e0edf8",
+    "200": "#c6dcf0",
+    "300": "#a6c7e4",
+    "400": "#82abd0",
+    "500": "#638fb8",
+    "600": "#4f779d",
+    "700": "#3e5f80",
+    "800": "#304a65",
+    "900": "#153b60",
+    "950": "#152434"
+  },
+  "brandAnchor": 900,
+  "accentRamp": {
+    "50": "#faf6f1",
+    "100": "#f1eadf",
+    "200": "#e4d7c4",
+    "300": "#d3c0a2",
+    "400": "#b89c73",
+    "500": "#a1865e",
+    "600": "#886e49",
+    "700": "#6f5839",
+    "800": "#57442b",
+    "900": "#433420",
+    "950": "#2c2011"
+  },
+  "gray": {
+    "50": "#fbfaf8",
+    "100": "#f2f0ed",
+    "200": "#e3e1dd",
+    "300": "#cdcac5",
+    "400": "#a5a19c",
+    "500": "#78746e",
+    "600": "#5e5a55",
+    "700": "#48443f",
+    "800": "#302d29",
+    "900": "#1e1b18",
+    "950": "#0f0d0a"
+  },
+  "roles": {
+    "canvas": "#f8f6f2",
+    "surface": "#ffffff",
+    "surface-2": "#f2f0ed",
+    "ink": "#0f0d0a",
+    "copy": "#48443f",
+    "muted": "#5e5a55",
+    "line": "#e3e1dd",
+    "line-strong": "#cdcac5",
+    "primary": "#153b60",
+    "primary-hover": "#152434",
+    "on-primary": "#ffffff",
+    "primary-soft": "#f2f8fd",
+    "primary-ink": "#3e5f80",
+    "link": "#153b60",
+    "ring": "#638fb8",
+    "accent": "#b89c73",
+    "on-accent": "#0f0d0a",
+    "accent-soft": "#faf6f1",
+    "accent-ink": "#6f5839",
+    "success": "#1f7a4d",
+    "warning": "#a15c07",
+    "danger": "#b42318"
+  },
+  "dark": {
+    "canvas": "#0f0d0a",
+    "surface": "#1e1b18",
+    "surface-2": "#302d29",
+    "ink": "#ffffff",
+    "copy": "#e3e1dd",
+    "muted": "#a5a19c",
+    "line": "#302d29",
+    "line-strong": "#48443f",
+    "link": "#a6c7e4"
+  },
+  "checks": [
+    {
+      "label": "ink on canvas",
+      "fg": "#0f0d0a",
+      "bg": "#f8f6f2",
+      "wcag": 17.98,
+      "apca": 100,
+      "min": 7,
+      "pass": true
+    },
+    {
+      "label": "copy on canvas",
+      "fg": "#48443f",
+      "bg": "#f8f6f2",
+      "wcag": 8.95,
+      "apca": 87,
+      "min": 7,
+      "pass": true
+    },
+    {
+      "label": "muted on canvas",
+      "fg": "#5e5a55",
+      "bg": "#f8f6f2",
+      "wcag": 6.34,
+      "apca": 78,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "copy on surface",
+      "fg": "#48443f",
+      "bg": "#ffffff",
+      "wcag": 9.66,
+      "apca": 92,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "on-primary on primary",
+      "fg": "#ffffff",
+      "bg": "#153b60",
+      "wcag": 11.5,
+      "apca": -100,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "link on canvas",
+      "fg": "#153b60",
+      "bg": "#f8f6f2",
+      "wcag": 10.65,
+      "apca": 91,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "primary-ink on primary-soft",
+      "fg": "#3e5f80",
+      "bg": "#f2f8fd",
+      "wcag": 6.22,
+      "apca": 78,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "on-accent on accent",
+      "fg": "#0f0d0a",
+      "bg": "#b89c73",
+      "wcag": 7.43,
+      "apca": 53,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "accent-ink on accent-soft",
+      "fg": "#6f5839",
+      "bg": "#faf6f1",
+      "wcag": 6.23,
+      "apca": 78,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "label": "dark: copy on canvas",
+      "fg": "#e3e1dd",
+      "bg": "#0f0d0a",
+      "wcag": 14.86,
+      "apca": -88,
+      "min": 7,
+      "pass": true
+    },
+    {
+      "label": "dark: link on canvas",
+      "fg": "#a6c7e4",
+      "bg": "#0f0d0a",
+      "wcag": 11.01,
+      "apca": -70,
+      "min": 4.5,
+      "pass": true
+    }
+  ],
+  "aiLook": [],
+  "fonts": null
+}
