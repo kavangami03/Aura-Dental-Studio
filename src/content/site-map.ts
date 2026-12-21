@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import { site } from "@/config/site";
 import { caseById, type SmileCase } from "./cases";
 import { implantPages } from "./implant-pages";
 import { legalPages } from "./legal";
@@ -766,7 +767,14 @@ export const entriesIn = (group: GroupKey) =>
  * "Request Appointment". Links resolve to a built page (entries above) or to a planned page
  * (planned-pages.ts, a placeholder until the client sends the copy).
  * ------------------------------------------------------------------------------------------- */
-export type NavLink = { label: string; href: string; children?: NavLink[] };
+export type NavLink = {
+  label: string;
+  href: string;
+  children?: NavLink[];
+  /** Desktop dropdown: the heading this link is grouped under, and a one-line description. */
+  section?: string;
+  note?: string;
+};
 export type NavIcon =
   | "wellness"
   | "family"
@@ -779,29 +787,53 @@ export type NavIcon =
 /** A category in the mega menu: rail label + icon, a one-line topic note, and its links. */
 export type NavGroup = { title: string; icon: NavIcon; note: string; items: NavLink[] };
 /** Dropdown: a list of links. Mega: categories shown one at a time beside a rail. */
-export type NavMenu = NavLink & { items?: NavLink[]; mega?: NavGroup[] };
+/** Navy card beside a grouped dropdown: heading (with one italic word), a line of text, a hub link. */
+export type NavPromo = { before: string; em: string; after?: string; text: string; cta: string };
+export type NavMenu = NavLink & { items?: NavLink[]; mega?: NavGroup[]; promo?: NavPromo };
 
 const link = (slug: string, label?: string, children?: NavLink[]): NavLink => {
   const name = getEntry(slug)?.label ?? getPlanned(slug)?.label;
   if (!name) throw new Error(`Unknown page in the menu: ${slug}`);
   return { label: label ?? name, href: `/${slug}`, ...(children ? { children } : {}) };
 };
+const note = (l: NavLink, section: string, text: string): NavLink => ({
+  ...l,
+  section,
+  note: text,
+});
 
 export const mainNav: NavMenu[] = [
   { label: "Smile Gallery", href: "/smile-gallery" },
   {
     label: "Implant Services",
     href: "/dental-implants",
+    promo: {
+      before: "Not sure which",
+      em: "option",
+      after: "fits you?",
+      text: "Dr. Lala or Dr. Patel will check your bone and gums and walk you through every choice.",
+      cta: "All implant services",
+    },
+    // Grouped by section on desktop (each with a one-line note); a flat list on mobile.
     items: [
-      link("all-on-4-dental-implants"),
-      link("all-on-x-dental-implants"),
-      link("dental-implants"),
-      link("dentures", undefined, [link("reasons-to-ditch-dentures")]),
-      link("full-mouth-dental-implants", "Full Arch Dental Implants"),
-      link("implant-restoration"),
-      link("implant-supported-dentures"),
-      link("single-tooth-dental-implants", "Single Tooth Implants"),
-      link("dental-implant-consultation"),
+      note(link("dental-implants"), "Implant options", "How implants work and who they suit"),
+      note(
+        link("single-tooth-dental-implants", "Single Tooth Implants"),
+        "Implant options",
+        "Replace one missing tooth",
+      ),
+      note(
+        link("full-mouth-dental-implants", "Full Arch Dental Implants"),
+        "Implant options",
+        "A complete set of fixed teeth",
+      ),
+      note(link("all-on-4-dental-implants"), "Implant options", "A full arch on four implants"),
+      note(link("all-on-x-dental-implants"), "Implant options", "A full arch on several implants"),
+      note(link("implant-supported-dentures"), "Dentures", "Dentures that clip onto implants"),
+      note(link("dentures"), "Dentures", "Complete and partial dentures"),
+      note(link("reasons-to-ditch-dentures"), "Dentures", "Why patients switch to implants"),
+      note(link("dental-implant-consultation"), "Planning & care", "Your first visit and plan"),
+      note(link("implant-restoration"), "Planning & care", "Crowns and bridges on implants"),
     ],
   },
   {
@@ -920,30 +952,55 @@ export const mainNav: NavMenu[] = [
   {
     label: "About Us",
     href: "/about",
+    promo: {
+      before: "A practice for the",
+      em: "whole family",
+      text: "Meet the people behind your care and see how we look after every visit.",
+      cta: "About Aura",
+    },
+    // Grouped by section on desktop (each with a one-line note); a flat list on mobile.
     items: [
-      link("about"),
-      link("meet-our-dentists", "Meet the Team", [
-        link("management-team"),
-        link("meet-our-dentists", "Providers"),
-        link("support-staff"),
-      ]),
-      link("testimonials"),
-      link("office-tour"),
-      link("blog"),
-      link("community-involvement"),
+      note(link("meet-our-dentists", "Our Dentists"), "Our team", "Meet the dentists at Aura"),
+      ...site.dentists.map((d) =>
+        note(
+          { label: d.name.replace(/,.*$/, ""), href: `/meet-our-dentists/${d.slug}` },
+          "Our team",
+          d.education
+            ? `${d.credentials} · ${d.education.replace(/ College of Dentistry$/, "")}`
+            : `${d.credentials} · Dentist`,
+        ),
+      ),
+      note(link("management-team"), "Our team", "Plans, scheduling and billing"),
+      note(link("support-staff"), "Our team", "Hygienists, assistants and front desk"),
+      note(link("about"), "Our practice", "Who we are and how we work"),
+      note(link("office-tour"), "Our practice", "A look around our office"),
+      note(link("community-involvement"), "Our practice", "Giving back in our community"),
+      note(link("testimonials"), "Stories & tips", "What patients say about us"),
+      note(link("blog"), "Stories & tips", "Dental tips and answers"),
     ],
   },
   {
     label: "Patient Info",
     href: "/patient-information",
+    promo: {
+      before: "Questions before your",
+      em: "visit?",
+      text: "Call our team and we will help with forms, insurance or finding a time.",
+      cta: "Patient information",
+    },
+    // Grouped by section on desktop (each with a one-line note); a flat list on mobile.
     items: [
-      link("patient-information"),
-      link("patient-forms"),
-      link("financing"),
-      link("post-op-instructions"),
-      { label: "Special Offers", href: "/special-offers" },
-      link("our-services"),
-      link("contact"),
+      note(link("patient-information"), "Before your visit", "What to expect on your first visit"),
+      note(link("patient-forms"), "Before your visit", "Fill in your forms ahead of time"),
+      note(link("contact"), "Before your visit", "Book, call or find our office"),
+      note(link("financing"), "Costs & savings", "Insurance, payment and financing"),
+      note(
+        { label: "Special Offers", href: "/special-offers" },
+        "Costs & savings",
+        "Current patient specials",
+      ),
+      note(link("post-op-instructions"), "Care & treatments", "Looking after yourself at home"),
+      note(link("our-services"), "Care & treatments", "Every treatment we offer"),
     ],
   },
 ];

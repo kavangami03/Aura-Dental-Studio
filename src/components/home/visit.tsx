@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight, CalendarCheck, Mail, MapPin, Phone } from "lucide-react";
+import { LazyMap } from "@/components/page/lazy-map";
 import { site } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -93,12 +94,10 @@ export function Visit({
           </div>
 
           <div className="relative col-span-6 min-h-[24rem] bg-surface-2 max-bp1200:col-span-12 max-bp576:min-h-[18rem]">
-            <iframe
+            <LazyMap
               title="Map showing Aura Family & Implant Dentistry at 137 West Street Road, Feasterville, PA"
               src="https://www.google.com/maps?q=137+West+Street+Road,+Feasterville,+PA+19053&output=embed"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 size-full border-0"
+              label="137 West Street Road, Feasterville, PA 19053"
             />
           </div>
         </div>

@@ -18,6 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: e.kind === "treatment" ? 0.8 : 0.6,
     })),
+    site.dentists.map((d) => ({
+      url: `${site.url}/meet-our-dentists/${d.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     legalPages.map((p) => ({
       url: `${site.url}/${p.slug}`,
       changeFrequency: "yearly" as const,

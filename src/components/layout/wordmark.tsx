@@ -32,7 +32,7 @@ export function Wordmark({
         alt=""
         width={lg ? 250 : 177}
         height={lg ? 90 : 64}
-        loading="eager"
+        loading={tone === "light" ? "lazy" : "eager"}
         quality={85}
         className={cn(
           "w-auto",

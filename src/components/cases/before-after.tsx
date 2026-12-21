@@ -50,7 +50,9 @@ export function BeforeAfter({
         fill
         sizes={sizes}
         placeholder="blur"
-        priority={priority}
+        preload={priority}
+        loading={priority ? "eager" : undefined}
+        fetchPriority={priority ? "high" : undefined}
         className="object-cover"
         style={fit(align?.before)}
       />
@@ -61,7 +63,9 @@ export function BeforeAfter({
           fill
           sizes={sizes}
           placeholder="blur"
-          priority={priority}
+          preload={priority}
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           className="object-cover"
           style={fit(align?.after)}
         />

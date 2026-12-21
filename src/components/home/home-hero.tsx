@@ -131,7 +131,9 @@ export function HomeHero() {
             src={heroBg}
             alt="Three generations of a smiling family hugging together at home"
             fill
-            priority
+            preload
+            loading="eager"
+            fetchPriority="high"
             placeholder="blur"
             sizes="(max-width: 1199px) 100vw, 70vw"
             className="object-cover object-[85%_30%]"

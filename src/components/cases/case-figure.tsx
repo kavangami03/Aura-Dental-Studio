@@ -43,7 +43,9 @@ export function CaseFigure({
             alt={caseAlt(item)}
             sizes={sizes}
             placeholder="blur"
-            priority={priority}
+            preload={priority}
+            loading={priority ? "eager" : undefined}
+            fetchPriority={priority ? "high" : undefined}
             className="h-auto w-full"
           />
         </div>

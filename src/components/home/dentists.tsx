@@ -49,7 +49,7 @@ export function Dentists({ heading = "h2" }: { heading?: "h2" | "h3" }) {
           {site.dentists.map((d, i) => (
             <li key={d.name}>
               <Link
-                href="/meet-our-dentists"
+                href={`/meet-our-dentists/${d.slug}`}
                 className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 rounded-card border border-line bg-surface p-4 pr-6 transition-colors duration-300 hover:border-primary max-bp576:gap-4 max-bp481:grid-cols-[auto_minmax(0,1fr)] max-bp481:pr-4"
               >
                 <span

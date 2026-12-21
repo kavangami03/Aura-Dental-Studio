@@ -26,7 +26,14 @@ export type SiteConfig = {
     mapsUrl: string;
   };
   phoneHref: string;
-  dentists: { name: string; note: string }[];
+  /** Only facts the practice has confirmed. slug = /meet-our-dentists/<slug> profile page. */
+  dentists: {
+    name: string;
+    slug: string;
+    note: string;
+    credentials: string;
+    education?: string;
+  }[];
   socials: NavItem[];
   nav: NavItem[];
   cta: NavItem;
@@ -58,8 +65,20 @@ export const site: SiteConfig = {
   },
   phoneHref: "tel:+12153571306",
   dentists: [
-    { name: "Dr. Aarti Lala", note: "Dentist at Aura Family & Implant Dentistry" },
-    { name: "Dr. Krunal Patel, DDS", note: "Graduate of New York University College of Dentistry" },
+    {
+      name: "Dr. Aarti Lala",
+      slug: "dr-aarti-lala",
+      note: "Dentist at Aura Family & Implant Dentistry",
+      // DDS: from Dr. Lala's own email signature ("Dr. Aarti Lala DDS").
+      credentials: "DDS",
+    },
+    {
+      name: "Dr. Krunal Patel, DDS",
+      slug: "dr-krunal-patel",
+      note: "Graduate of New York University College of Dentistry",
+      credentials: "DDS",
+      education: "New York University College of Dentistry",
+    },
   ],
   socials: [],
   nav: [

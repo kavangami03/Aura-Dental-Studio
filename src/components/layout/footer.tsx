@@ -116,7 +116,7 @@ export function Footer() {
               rel="noopener"
               className="inline-flex min-h-10 items-center font-semibold text-ink decoration-accent underline-offset-4 hover:text-heading-em hover:underline"
             >
-              SoftQubes Technologies
+              Softqubes Technologies
             </a>
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-6">

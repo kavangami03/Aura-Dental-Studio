@@ -1,10 +1,11 @@
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import { site } from "@/config/site";
+import { LazyMap } from "@/components/page/lazy-map";
 import { getEntry, getPage } from "@/content/site-map";
 import { pageMetadata } from "@/lib/metadata";
-import { PageHero } from "@/components/page/page-hero";
+import { Breadcrumbs } from "@/components/page/breadcrumbs";
+import { ContactForm } from "@/components/page/contact-form";
 import { RelatedLinks } from "@/components/page/related-links";
-import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
 const page = getPage("contact")!;
@@ -13,82 +14,149 @@ const entry = getEntry("contact")!;
 export const metadata = pageMetadata({
   title: page.metaTitle,
   description:
-    "Contact Aura Family & Implant Dentistry at 137 West Street Road, Feasterville, PA 19053, or call (215) 357-1306 to ask about dental appointments.",
+    "Contact Aura Family & Implant Dentistry at 137 West Street Road, Feasterville, PA 19053. Call (215) 357-1306 or send an appointment request online.",
   path: "/contact",
 });
 
+/**
+ * Contact: a centred header with the three ways to reach us (call · email · visit) as one
+ * strip, then the appointment request form beside the map. Everything is on screen at once.
+ */
 export default function ContactPage() {
   const l = site.location;
+  const { phone = "", email = "" } = site.contact;
+  const ways: {
+    icon: LucideIcon;
+    label: string;
+    value: string;
+    note: string;
+    href: string;
+    external?: boolean;
+  }[] = [
+    {
+      icon: Phone,
+      label: "Call us",
+      value: phone,
+      note: "The quickest way to book",
+      href: site.phoneHref,
+    },
+    {
+      icon: Mail,
+      label: "Email us",
+      value: email,
+      note: "Questions, forms and records",
+      href: `mailto:${email}`,
+    },
+    {
+      icon: MapPin,
+      label: "Visit us",
+      value: l.street,
+      note: `${l.city}, ${l.region} ${l.postalCode} · Directions`,
+      href: l.mapsUrl,
+      external: true,
+    },
+  ];
+
   return (
     <>
-      <PageHero entry={entry} page={page} jumps={[{ href: "#visit", label: "Address & map" }]} />
-      <section id="visit" className="scroll-mt-header border-t border-line section">
-        <div className="container-site grid grid-cols-12 gap-x-grid gap-y-12">
-          <div className="col-span-5 max-bp1024:col-span-12">
-            <Eyebrow>Contact our office</Eyebrow>
-            <h2 className="mt-5 type-h2">
-              Visit us in <em>Feasterville</em>
+      <Breadcrumbs label={page.crumb} path="/contact" />
+
+      <section className="border-b border-line section-sm">
+        <div className="container-site">
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <Eyebrow center>Contact · Feasterville, PA</Eyebrow>
+            <h1 className="mt-5 type-h1">
+              Get in <em className="text-heading-em">touch</em>
+            </h1>
+            <p className="mt-5 type-lead">
+              Call, email or send a request below. Our team will get back to you to find a time that
+              suits you.
+            </p>
+          </div>
+
+          <ul className="mx-auto mt-10 grid max-w-6xl grid-cols-3 overflow-hidden rounded-card border border-line bg-surface shadow-card max-bp992:grid-cols-1">
+            {ways.map((w, i) => (
+              <li
+                key={w.label}
+                className={
+                  i > 0 ? "border-l border-line max-bp992:border-t max-bp992:border-l-0" : ""
+                }
+              >
+                <a
+                  href={w.href}
+                  {...(w.external ? { target: "_blank", rel: "noopener" } : {})}
+                  className="group flex h-full items-center gap-4 px-6 py-6 transition-colors duration-500 ease-out-expo hover:theme-brand max-bp576:px-5"
+                >
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent-soft text-eyebrow transition-colors duration-500 group-hover:bg-accent group-hover:text-on-accent">
+                    <w.icon aria-hidden className="size-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block type-eyebrow text-eyebrow">{w.label}</span>
+                    <span
+                      className={
+                        w.label === "Email us"
+                          ? "mt-1.5 block text-body font-semibold whitespace-nowrap text-ink"
+                          : "mt-1 block font-display text-h5 leading-tight text-ink"
+                      }
+                    >
+                      {w.value}
+                    </span>
+                    <span className="mt-1 block type-small text-muted">{w.note}</span>
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-5 shrink-0 text-accent transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section-sm">
+        <div className="container-site grid grid-cols-12 gap-grid">
+          <div className="col-span-7 rounded-card border border-line bg-surface p-[clamp(1.5rem,1rem+2vw,3rem)] max-bp1200:col-span-12">
+            <Eyebrow>Request an appointment</Eyebrow>
+            <h2 className="mt-4 type-h2">
+              Tell us what you <em>need</em>
             </h2>
-            <address className="mt-10 flex flex-col not-italic">
-              <div className="flex items-start gap-5 border-t border-line py-7">
-                <MapPin aria-hidden className="mt-1 size-6 shrink-0 text-eyebrow" />
-                <div>
-                  <p className="type-eyebrow">Address</p>
-                  <p className="mt-2 type-h4">
-                    {l.street}
-                    <br />
-                    {l.city}, {l.region} {l.postalCode}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-5 border-t border-line py-7">
-                <Phone aria-hidden className="mt-1 size-6 shrink-0 text-eyebrow" />
-                <div>
-                  <p className="type-eyebrow">Phone</p>
-                  <a href={site.phoneHref} className="mt-2 block type-h4 hover:underline">
-                    {site.contact.phone}
-                  </a>
-                  <p className="mt-2 type-small">
-                    Call our team to book. We will confirm appointment availability.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-5 border-y border-line py-7">
-                <Mail aria-hidden className="mt-1 size-6 shrink-0 text-eyebrow" />
-                <div className="min-w-0">
-                  <p className="type-eyebrow">Email</p>
-                  <a
-                    href={`mailto:${site.contact.email}`}
-                    className="mt-2 block type-h4 [overflow-wrap:anywhere] hover:underline max-bp375:text-body"
-                  >
-                    {site.contact.email}
-                  </a>
-                </div>
-              </div>
-            </address>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={site.phoneHref} size="lg">
-                <Phone aria-hidden />
-                Call now
-              </Button>
-              <Button href={l.mapsUrl} target="_blank" rel="noopener" variant="outline" size="lg">
-                Get directions <ArrowUpRight aria-hidden />
-              </Button>
+            <p className="mt-3 max-w-xl type-body">
+              Fill in a few details and we will call you to confirm a time. It only takes a minute.
+            </p>
+            <div className="mt-8">
+              <ContactForm email={email} phone={phone} phoneHref={site.phoneHref} />
             </div>
           </div>
-          <div className="col-span-6 col-start-7 max-bp1024:col-span-12 max-bp1024:col-start-1">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-arch)] border border-line bg-surface-2 max-bp1024:aspect-[4/3] max-bp1024:rounded-card">
-              <iframe
+
+          <div className="col-span-5 flex flex-col overflow-hidden rounded-card border border-line bg-surface max-bp1200:col-span-12">
+            {/* Map first, address bar below it, so nothing covers the map controls. */}
+            <div className="relative min-h-[28rem] flex-1 bg-surface-2 max-bp1200:min-h-[24rem] max-bp576:min-h-[20rem]">
+              <LazyMap
                 title="Map showing Aura Family & Implant Dentistry at 137 West Street Road, Feasterville, PA"
                 src="https://www.google.com/maps?q=137+West+Street+Road,+Feasterville,+PA+19053&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 size-full border-0"
+                label="137 West Street Road, Feasterville, PA 19053"
               />
+            </div>
+            <div className="flex items-center justify-between gap-4 border-t border-line p-5">
+              <address className="min-w-0 text-small text-copy not-italic">
+                <span className="block font-semibold text-ink">{site.name}</span>
+                {l.street}, {l.city}, {l.region} {l.postalCode}
+              </address>
+              <a
+                href={l.mapsUrl}
+                target="_blank"
+                rel="noopener"
+                aria-label="Get directions in Google Maps"
+                className="grid size-11 shrink-0 place-items-center rounded-btn bg-primary text-on-primary transition-colors hover:bg-primary-hover"
+              >
+                <ArrowUpRight aria-hidden className="size-5" />
+              </a>
             </div>
           </div>
         </div>
       </section>
+
       <RelatedLinks entry={entry} related={page.related} />
     </>
   );

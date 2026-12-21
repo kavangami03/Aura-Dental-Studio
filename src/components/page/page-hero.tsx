@@ -68,7 +68,9 @@ export function PageHero({
           src={img.src}
           alt={img.alt}
           fill
-          priority
+          preload
+          loading="eager"
+          fetchPriority="high"
           sizes="(max-width: 1023px) 100vw, 70vw"
           placeholder="blur"
           className="object-cover"

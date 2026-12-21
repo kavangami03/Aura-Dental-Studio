@@ -20,6 +20,7 @@ import {
   mainNav,
   type NavGroup,
   type NavIcon,
+  type NavLink,
   type NavMenu,
 } from "@/content/site-map";
 import { Button } from "@/components/ui/button";
@@ -56,10 +57,14 @@ export function Header() {
           <ul className="flex h-full gap-1">
             {mainNav.map((menu) => {
               const hasMenu = Boolean(menu.items || menu.mega);
+              const sectioned = Boolean(menu.items?.some((i) => i.section));
               return (
                 <li
                   key={menu.href}
-                  className={cn("group flex items-center", menu.mega ? "static" : "relative")}
+                  className={cn(
+                    "group flex items-center",
+                    menu.mega || sectioned ? "static" : "relative",
+                  )}
                 >
                   <Link href={menu.href} className={topLink}>
                     {menu.label}
@@ -71,7 +76,13 @@ export function Header() {
                     )}
                   </Link>
 
-                  {menu.items && (
+                  {sectioned && menu.items && (
+                    <div className={cn(panel, "left-1/2 -translate-x-1/2")}>
+                      <SectionPanel menu={menu} items={menu.items} />
+                    </div>
+                  )}
+
+                  {menu.items && !sectioned && (
                     <div className={cn(panel, "left-0")}>
                       <ul
                         className={cn(
@@ -126,6 +137,103 @@ export function Header() {
         </div>
       </div>
     </header>
+  );
+}
+
+function MenuSection({ title, links }: { title: string; links: NavLink[] }) {
+  return (
+    <div>
+      <p className="flex items-center gap-3 px-3 pb-1.5 type-eyebrow text-eyebrow">
+        {title}
+        <span aria-hidden className="h-px flex-1 bg-line" />
+      </p>
+      <ul>
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link
+              href={l.href}
+              className="group/l flex gap-3 rounded-[0.75rem] px-3 py-2 transition-colors hover:bg-surface-2"
+            >
+              <span
+                aria-hidden
+                className="mt-[0.45rem] size-1.5 shrink-0 rotate-45 bg-accent transition-transform group-hover/l:scale-125"
+              />
+              <span className="min-w-0">
+                <span className="block text-small font-semibold whitespace-nowrap text-ink">
+                  {l.label}
+                </span>
+                {l.note && (
+                  <span className="mt-0.5 block text-caption whitespace-nowrap text-muted">
+                    {l.note}
+                  </span>
+                )}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * Grouped dropdown (Implant Services): the first section fills the left column, the others
+ * stack in the middle, and a navy card on the right links to the hub and the phone. Every link
+ * shows its title and a one-line note, so visitors can tell the options apart without clicking.
+ */
+function SectionPanel({ menu, items }: { menu: NavMenu; items: NavLink[] }) {
+  const sections: { title: string; links: NavLink[] }[] = [];
+  for (const item of items) {
+    const title = item.section ?? "More";
+    const found = sections.find((s) => s.title === title);
+    if (found) found.links.push(item);
+    else sections.push({ title, links: [item] });
+  }
+  const [first, ...rest] = sections;
+  const promo = menu.promo;
+
+  return (
+    <div className="grid w-max grid-cols-[auto_auto_15rem] gap-3 rounded-card border border-line bg-surface p-3 shadow-lift">
+      <div className="py-2">{first && <MenuSection {...first} />}</div>
+      <div className="flex flex-col gap-4 border-l border-line py-2 pl-3">
+        {rest.map((s) => (
+          <MenuSection key={s.title} {...s} />
+        ))}
+      </div>
+      <div className="relative flex flex-col overflow-hidden rounded-[1rem] p-5 theme-brand">
+        <svg
+          aria-hidden
+          viewBox="0 0 200 260"
+          className="pointer-events-none absolute -right-10 -bottom-12 h-56 text-line"
+          fill="none"
+          stroke="currentColor"
+        >
+          <path d="M10 260V100a90 90 0 0 1 180 0v160" />
+          <path d="M45 260V105a55 55 0 0 1 110 0v155" />
+        </svg>
+        <p className="relative type-eyebrow">{menu.label}</p>
+        <p className="relative mt-3 font-display text-h4 leading-tight text-ink">
+          {promo?.before} <em className="text-heading-em">{promo?.em}</em> {promo?.after}
+        </p>
+        <p className="relative mt-3 text-small text-copy">{promo?.text}</p>
+        <div className="relative mt-auto flex flex-col gap-2 pt-6">
+          <Link
+            href={menu.href}
+            className="inline-flex min-h-11 items-center justify-between gap-2 rounded-btn bg-primary px-4 text-small font-semibold whitespace-nowrap text-on-primary transition-colors hover:bg-primary-hover"
+          >
+            {promo?.cta ?? `Explore ${menu.label.toLowerCase()}`}{" "}
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+          <a
+            href={site.phoneHref}
+            className="inline-flex min-h-11 items-center gap-2 text-small font-semibold text-ink tabular-nums hover:underline"
+          >
+            <Phone aria-hidden className="size-4 text-heading-em" />
+            {site.contact.phone}
+          </a>
+        </div>
+      </div>
+    </div>
   );
 }
 

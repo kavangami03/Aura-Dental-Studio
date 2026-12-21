@@ -77,14 +77,25 @@ export function Welcome() {
             <p className="type-eyebrow">Your dentists</p>
             <ul className="mt-3 divide-y divide-line">
               {site.dentists.map((d) => (
-                <li key={d.name} className="flex items-center gap-3 py-3">
-                  <span
-                    aria-hidden
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-display text-body text-on-primary italic"
+                <li key={d.name}>
+                  <Link
+                    href={`/meet-our-dentists/${d.slug}`}
+                    className="group flex min-h-11 items-center gap-3 py-3"
                   >
-                    {initials(d.name)}
-                  </span>
-                  <span className="font-display text-h6 leading-tight text-ink">{d.name}</span>
+                    <span
+                      aria-hidden
+                      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-display text-body text-on-primary italic"
+                    >
+                      {initials(d.name)}
+                    </span>
+                    <span className="flex-1 font-display text-h6 leading-tight text-ink transition-colors group-hover:text-heading-em">
+                      {d.name}
+                    </span>
+                    <ArrowRight
+                      aria-hidden
+                      className="size-4 shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5"
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>
