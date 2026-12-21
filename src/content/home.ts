@@ -1,12 +1,12 @@
 import { site } from "@/config/site";
 
 /**
- * Home-page FAQ. Every answer restates facts already on the site (address, phone, services,
+ * General FAQ (shown on /dental-services-faq). Every answer restates facts already on the site (address, phone, services,
  * the practice's "What to Expect" process, its emergency guidance). Dentist review before launch.
  */
 export const homeFaqs = [
   {
-    q: "Where is Aura Dental Studio?",
+    q: "Where is Aura Family & Implant Dentistry?",
     a: `We are at ${site.location.street}, ${site.location.city}, ${site.location.region} ${site.location.postalCode}.`,
   },
   {

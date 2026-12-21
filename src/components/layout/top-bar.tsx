@@ -1,4 +1,4 @@
-import { MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/config/site";
 
 /** Navy utility bar above the header. Desktop only: phones get the sticky call bar instead. */
@@ -17,6 +17,13 @@ export function TopBar() {
         </a>
         <p className="flex items-center gap-6 text-copy">
           <span>Implant, cosmetic &amp; family dentistry</span>
+          <a
+            href={`mailto:${site.contact.email}`}
+            className="inline-flex min-h-10 items-center gap-2 text-ink hover:underline"
+          >
+            <Mail aria-hidden className="size-3.5 text-eyebrow" />
+            {site.contact.email}
+          </a>
           <a
             href={site.phoneHref}
             className="inline-flex min-h-10 items-center gap-2 font-semibold text-ink hover:underline"

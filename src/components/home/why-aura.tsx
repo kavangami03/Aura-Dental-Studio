@@ -96,9 +96,9 @@ export function WhyAura() {
     <section className="deco deco-smile-tr section">
       <div className="container-site">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <Eyebrow center>Why patients choose Aura</Eyebrow>
+          <Eyebrow center>Why choose us</Eyebrow>
           <h2 className="mt-5 type-h2">
-            Clear answers, <em>thoughtful care</em>
+            Dental care <em>you can trust</em>
           </h2>
           <p className="mt-5 max-w-2xl type-body">
             Choosing a dentist is about trust. Here is what you can expect from every visit to our
@@ -129,7 +129,7 @@ export function WhyAura() {
             </div>
             <Seal
               id="why-aura-seal"
-              text="Clear answers · Thoughtful care · Aura Dental Studio · "
+              text="Aura · Family & Implant Dentistry · Clear answers · "
               spin
               className="absolute -bottom-8 left-1/2 size-32 -translate-x-1/2 border-4 border-canvas bg-primary text-on-primary max-bp768:size-28"
             >

@@ -1,8 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/config/site";
-import { homeFaqs } from "@/content/home";
-import { EmergencyBand } from "@/components/home/emergency-band";
-import { FirstVisit } from "@/components/home/first-visit";
+import { Dentists } from "@/components/home/dentists";
 import { FullArchFeature } from "@/components/home/full-arch-feature";
 import { HomeHero } from "@/components/home/home-hero";
 import { Resources } from "@/components/home/resources";
@@ -11,7 +9,6 @@ import { Treatments } from "@/components/home/treatments";
 import { Visit } from "@/components/home/visit";
 import { Welcome } from "@/components/home/welcome";
 import { WhyAura } from "@/components/home/why-aura";
-import { FaqSection } from "@/components/page/faq-section";
 
 export const metadata = {
   ...pageMetadata({
@@ -24,30 +21,29 @@ export const metadata = {
 };
 
 /**
- * Home: orient (hero) → who we are (welcome) → what we do (treatments) → signature work
- * (full-arch) → why us → proof (real results) → how it works (first visit) → urgent help
- * (emergency) → answers (FAQ) → resources → visit.
+ * Home, following the client's reference site (mathesondentistry.com) section by section:
+ * hero with three "get started" cards → intro → smile gallery → what we do (four services) →
+ * the team → why choose us → "am I a good candidate for implants?" → map & visit → dental
+ * resources. Reference sections that need content the practice has not supplied yet
+ * (testimonials, community, associations, office photos) are left out until it arrives.
+ * Hairlines separate neighbouring sections that share a background.
  */
 export default function HomePage() {
   return (
     <>
       <HomeHero />
       <Welcome />
-      <Treatments />
-      <FullArchFeature />
-      <WhyAura />
       <SmileResults />
-      <FirstVisit />
-      <EmergencyBand />
       <div className="border-t border-line">
-        <FaqSection
-          eyebrow="Common questions"
-          title="Questions patients ask before their first visit"
-          faqs={homeFaqs}
-        />
+        <Treatments />
       </div>
-      <Resources />
+      <Dentists />
+      <div className="border-t border-line">
+        <WhyAura />
+      </div>
+      <FullArchFeature />
       <Visit />
+      <Resources />
     </>
   );
 }

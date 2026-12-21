@@ -5,7 +5,33 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { cn } from "@/lib/utils";
 
-/** Navy band of real before/after cases from the practice, linking to the full gallery. */
+/** Frame ratio, column span and image sizes by number of cases, so the band stays compact. */
+const layout = {
+  1: {
+    ratio: "16 / 10",
+    span: "col-span-7 col-start-6 max-w-[48rem] justify-self-end w-full",
+    cols: "grid-cols-1",
+    sizes: "(max-width: 1199px) 92vw, 55vw",
+  },
+  2: {
+    ratio: "1 / 1",
+    span: "col-span-8 col-start-5",
+    cols: "grid-cols-2 max-bp576:grid-cols-1 max-bp576:[&>*:nth-child(n+2)]:hidden",
+    sizes: "(max-width: 575px) 92vw, (max-width: 1199px) 46vw, 30vw",
+  },
+  3: {
+    ratio: "4 / 5",
+    span: "col-span-8 col-start-5",
+    cols: "grid-cols-3 max-bp768:grid-cols-1 max-bp768:[&>*:nth-child(n+2)]:hidden",
+    sizes: "(max-width: 767px) 92vw, (max-width: 1199px) 30vw, 20vw",
+  },
+} as const;
+
+/**
+ * Navy band of real before/after cases from the practice, linking to the full gallery.
+ * Split layout: the text sits beside the cases, which share one fixed frame ratio. Phones show
+ * only the first case (the gallery button leads to the rest).
+ */
 export function ResultsBand({
   items,
   title = (
@@ -20,41 +46,36 @@ export function ResultsBand({
   intro?: string;
 }) {
   if (!items.length) return null;
-  const cols = items.length >= 3 ? "grid-cols-3" : "grid-cols-2";
+  const shown = items.slice(0, 3);
+  const l = layout[shown.length as 1 | 2 | 3];
+
   return (
     <section
       id="results"
-      className="deco deco-gold deco-arch-tr scroll-mt-header section theme-brand"
+      className="deco deco-gold deco-arch-tr scroll-mt-header section-sm theme-brand"
     >
-      <div className="container-site">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <Eyebrow center>Real patients</Eyebrow>
+      <div className="container-site grid grid-cols-12 items-center gap-x-grid gap-y-10">
+        <div className="col-span-4 max-bp1200:col-span-12 max-bp1200:max-w-2xl">
+          <Eyebrow>Real patients</Eyebrow>
           <h2 className="mt-5 type-h2">{title}</h2>
-          <p className="mt-5 max-w-2xl type-body">{intro}</p>
+          <p className="mt-5 type-body">{intro}</p>
           <Button
             href="/smile-gallery"
             variant="outline"
-            className="mt-8 shrink-0 [--face-line:var(--color-line)]"
+            className="mt-8 [--face-line:var(--color-line)]"
           >
             See the smile gallery <ArrowRight aria-hidden />
           </Button>
         </div>
         <div
           className={cn(
-            "mt-14 grid items-start gap-grid max-bp992:grid-cols-2 max-bp576:grid-cols-1",
-            cols,
+            "grid gap-grid max-bp1200:col-span-12 max-bp1200:col-start-1",
+            l.span,
+            l.cols,
           )}
         >
-          {items.map((item) => (
-            <CaseFigure
-              key={item.id}
-              item={item}
-              sizes={
-                items.length >= 3
-                  ? "(max-width: 575px) 92vw, (max-width: 991px) 46vw, 30vw"
-                  : "(max-width: 575px) 92vw, 46vw"
-              }
-            />
+          {shown.map((item) => (
+            <CaseFigure key={item.id} item={item} ratio={l.ratio} sizes={l.sizes} />
           ))}
         </div>
       </div>

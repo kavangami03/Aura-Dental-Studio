@@ -49,19 +49,19 @@ export function Resources() {
     <section className="deco deco-smile-bl bg-surface section">
       <div className="container-site">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <Eyebrow center>Patient resources</Eyebrow>
+          <Eyebrow center>Dental resources</Eyebrow>
           <h2 className="mt-5 type-h2">
-            Everything to know <em>before you visit</em>
+            Feasterville dental <em>resources</em>
           </h2>
           <Link
-            href="/about"
+            href="/blog"
             className="mt-6 inline-flex min-h-11 items-center gap-2 text-small font-semibold text-ink underline-offset-4 hover:underline"
           >
-            About Aura Dental Studio <ArrowUpRight aria-hidden className="size-4" />
+            See more dental resources <ArrowUpRight aria-hidden className="size-4" />
           </Link>
         </div>
 
-        <ul data-reveal-stagger className="mt-14 grid grid-cols-3 gap-grid max-bp992:grid-cols-1">
+        <ul data-reveal-stagger className="mt-10 grid grid-cols-3 gap-grid max-bp992:grid-cols-1">
           {items.map((it) => (
             <li key={it.href}>
               <Link

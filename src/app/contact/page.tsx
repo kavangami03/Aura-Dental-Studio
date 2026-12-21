@@ -1,8 +1,7 @@
-import { ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/config/site";
 import { getEntry, getPage } from "@/content/site-map";
 import { pageMetadata } from "@/lib/metadata";
-import { CtaVisit } from "@/components/page/cta-visit";
 import { PageHero } from "@/components/page/page-hero";
 import { RelatedLinks } from "@/components/page/related-links";
 import { Button } from "@/components/ui/button";
@@ -14,7 +13,7 @@ const entry = getEntry("contact")!;
 export const metadata = pageMetadata({
   title: page.metaTitle,
   description:
-    "Contact Aura Dental Studio at 137 West Street Road, Feasterville, PA 19053, or call (215) 357-1306 to ask about dental appointments.",
+    "Contact Aura Family & Implant Dentistry at 137 West Street Road, Feasterville, PA 19053, or call (215) 357-1306 to ask about dental appointments.",
   path: "/contact",
 });
 
@@ -42,7 +41,7 @@ export default function ContactPage() {
                   </p>
                 </div>
               </div>
-              <div className="flex items-start gap-5 border-y border-line py-7">
+              <div className="flex items-start gap-5 border-t border-line py-7">
                 <Phone aria-hidden className="mt-1 size-6 shrink-0 text-eyebrow" />
                 <div>
                   <p className="type-eyebrow">Phone</p>
@@ -52,6 +51,18 @@ export default function ContactPage() {
                   <p className="mt-2 type-small">
                     Call our team to book. We will confirm appointment availability.
                   </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-5 border-y border-line py-7">
+                <Mail aria-hidden className="mt-1 size-6 shrink-0 text-eyebrow" />
+                <div className="min-w-0">
+                  <p className="type-eyebrow">Email</p>
+                  <a
+                    href={`mailto:${site.contact.email}`}
+                    className="mt-2 block type-h4 [overflow-wrap:anywhere] hover:underline max-bp375:text-body"
+                  >
+                    {site.contact.email}
+                  </a>
                 </div>
               </div>
             </address>
@@ -68,7 +79,7 @@ export default function ContactPage() {
           <div className="col-span-6 col-start-7 max-bp1024:col-span-12 max-bp1024:col-start-1">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-arch)] border border-line bg-surface-2 max-bp1024:aspect-[4/3] max-bp1024:rounded-card">
               <iframe
-                title="Map showing Aura Dental Studio at 137 West Street Road, Feasterville, PA"
+                title="Map showing Aura Family & Implant Dentistry at 137 West Street Road, Feasterville, PA"
                 src="https://www.google.com/maps?q=137+West+Street+Road,+Feasterville,+PA+19053&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -79,7 +90,6 @@ export default function ContactPage() {
         </div>
       </section>
       <RelatedLinks entry={entry} related={page.related} />
-      <CtaVisit title={page.ctaTitle} />
     </>
   );
 }

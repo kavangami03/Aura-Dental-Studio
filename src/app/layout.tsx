@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Providers } from "@/components/providers/providers";
 import { Header } from "@/components/layout/header";
 import { MobileCallBar } from "@/components/layout/mobile-call-bar";
+import { OffersTab } from "@/components/layout/offers-tab";
 import { TopBar } from "@/components/layout/top-bar";
 import { Footer } from "@/components/layout/footer";
 import { SkipLink } from "@/components/layout/skip-link";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main">{children}</main>
           <Footer />
           <MobileCallBar />
+          <OffersTab />
         </Providers>
         <JsonLd data={[dentistSchema(), websiteSchema()]} />
       </body>

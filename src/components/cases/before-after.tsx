@@ -23,6 +23,7 @@ export function BeforeAfter({
   className,
   priority,
   align,
+  ratio,
 }: {
   before: StaticImageData;
   after: StaticImageData;
@@ -32,6 +33,8 @@ export function BeforeAfter({
   className?: string;
   priority?: boolean;
   align?: Align;
+  /** Fixed frame ratio such as "4 / 5" (photos are cropped to fill it); natural ratio otherwise. */
+  ratio?: string;
 }) {
   const [pos, setPos] = useState(50);
   const id = useId();
@@ -39,7 +42,7 @@ export function BeforeAfter({
   return (
     <div
       className={cn("relative isolate overflow-hidden bg-surface-2 select-none", className)}
-      style={{ aspectRatio: `${after.width} / ${after.height}` }}
+      style={{ aspectRatio: ratio ?? `${after.width} / ${after.height}` }}
     >
       <Image
         src={before}

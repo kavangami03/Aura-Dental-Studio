@@ -5,7 +5,7 @@ import { CaseFigure } from "@/components/cases/case-figure";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
-const featured = ["makeover-10", "crown-1", "makeover-8", "full-arch-5"] as const;
+const featured = ["makeover-10", "crown-1", "makeover-8", "full-arch-4"] as const;
 
 /** Four real patients side by side (same 4:5 face crop), then case counts by treatment. */
 export function SmileResults() {
@@ -23,14 +23,14 @@ export function SmileResults() {
             Real patients, <em>real results</em>
           </h2>
           <p className="mt-5 max-w-2xl type-body">
-            Every photo here is an Aura Dental Studio patient. Drag the handle on each photo to
-            compare before and after. Individual results vary.
+            Every photo here is an Aura Family & Implant Dentistry patient. Drag the handle on each
+            photo to compare before and after. Individual results vary.
           </p>
         </div>
 
         <div
           data-reveal-stagger
-          className="mt-14 grid grid-cols-4 gap-grid max-bp1200:grid-cols-2 max-bp576:grid-cols-1"
+          className="mt-10 grid grid-cols-4 gap-grid max-bp1200:grid-cols-2 max-bp576:grid-cols-1"
         >
           {featured.map((id, i) => (
             <CaseFigure
@@ -42,7 +42,7 @@ export function SmileResults() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
           <ul className="flex flex-wrap gap-2">
             {(Object.keys(counts) as CaseCategory[]).map((k) => (
               <li key={k}>

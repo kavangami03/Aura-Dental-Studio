@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, CalendarCheck } from "lucide-react";
 import { site } from "@/config/site";
+import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
 const initials = (name: string) =>
@@ -12,54 +13,75 @@ const initials = (name: string) =>
     .join("");
 
 /**
- * The two dentists. Portraits and biographies are not supplied yet, so each card uses a
- * monogram in the arch shape rather than a stock face that could be mistaken for the dentist.
+ * The two dentists as compact profile cards. Portraits and biographies are not supplied yet,
+ * so each card carries a small monogram tile rather than a stock face that could be mistaken
+ * for the dentist. Swap the tile for a portrait when the practice sends photos.
  */
 export function Dentists({ heading = "h2" }: { heading?: "h2" | "h3" }) {
   const H = heading;
+  const C = heading === "h2" ? "h3" : "h4";
   return (
-    <section className="deco deco-arch-br section">
-      <div className="container-site grid grid-cols-12 gap-x-grid gap-y-12">
-        <div className="col-span-4 max-bp1024:col-span-12">
+    <section className="section">
+      <div className="container-site grid grid-cols-12 items-center gap-x-grid gap-y-10">
+        <div className="col-span-5 max-bp1200:col-span-12">
           <Eyebrow>Meet the dentists</Eyebrow>
           <H className="mt-5 type-h2">
             The people behind <em>your care</em>
           </H>
-          <p className="mt-6 type-body">
-            Get to know the people behind your care: a conversation first, then clear options.
+          <p className="mt-5 max-w-xl type-body">
+            Get to know the dentists who look after you and your family, from routine checkups to
+            implant care.
           </p>
-          <Link
-            href="/meet-our-dentists"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 text-small font-semibold text-ink underline-offset-4 hover:underline"
-          >
-            Meet our dentists <ArrowRight aria-hidden className="size-4" />
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/meet-our-dentists">
+              Meet our dentists <ArrowUpRight aria-hidden />
+            </Button>
+            <Button href="/contact" variant="outline">
+              Request appointment <CalendarCheck aria-hidden />
+            </Button>
+          </div>
         </div>
+
         <ul
           data-reveal-stagger
-          className="col-span-7 col-start-6 grid grid-cols-2 gap-grid max-bp1024:col-span-12 max-bp1024:col-start-1 max-bp576:grid-cols-1"
+          className="col-span-6 col-start-7 flex flex-col gap-grid max-bp1200:col-span-12 max-bp1200:col-start-1"
         >
-          {site.dentists.map((d) => (
-            <li key={d.name} className="flex flex-col">
-              <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[var(--radius-arch)] theme-brand">
-                <svg
-                  aria-hidden
-                  viewBox="0 0 200 250"
-                  className="absolute inset-x-8 top-8 text-line"
-                  fill="none"
-                  stroke="currentColor"
-                >
-                  <path d="M10 250V100a90 90 0 0 1 180 0v150" />
-                </svg>
+          {site.dentists.map((d, i) => (
+            <li key={d.name}>
+              <Link
+                href="/meet-our-dentists"
+                className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 rounded-card border border-line bg-surface p-4 pr-6 transition-colors duration-300 hover:border-primary max-bp576:gap-4 max-bp481:grid-cols-[auto_minmax(0,1fr)] max-bp481:pr-4"
+              >
                 <span
                   aria-hidden
-                  className="relative font-display text-[clamp(3.5rem,2.5rem+3vw,6rem)] font-normal tracking-wide text-heading-em italic"
+                  className="relative grid size-28 place-items-center overflow-hidden rounded-[calc(var(--radius-card)*0.75)] theme-brand max-bp576:size-20"
                 >
-                  {initials(d.name)}
+                  <svg
+                    viewBox="0 0 100 100"
+                    className="absolute inset-3 text-line"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <path d="M8 100V46a42 42 0 0 1 84 0v54" />
+                  </svg>
+                  <span className="relative font-display text-[clamp(1.75rem,1.4rem+1vw,2.5rem)] tracking-wide text-heading-em italic">
+                    {initials(d.name)}
+                  </span>
                 </span>
-              </div>
-              <h3 className="mt-6 type-h4">{d.name}</h3>
-              <p className="mt-2 type-small">{d.note}</p>
+                <span className="min-w-0">
+                  <span className="block text-caption font-semibold tracking-[0.14em] text-eyebrow uppercase tabular-nums">
+                    {String(i + 1).padStart(2, "0")} · Dentist
+                  </span>
+                  <C className="mt-2 type-h4">{d.name}</C>
+                  <span className="mt-1 block type-small">{d.note}</span>
+                </span>
+                <span
+                  aria-hidden
+                  className="grid size-11 place-items-center rounded-btn border border-line-strong text-ink transition-colors duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary max-bp481:hidden"
+                >
+                  <ArrowUpRight className="size-5" />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

@@ -1,73 +1,132 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { caseById } from "@/content/cases";
-import { getPage } from "@/content/site-map";
-import { CaseFigure } from "@/components/cases/case-figure";
+import Image from "next/image";
+import { ArrowUpRight, CalendarCheck, Check } from "lucide-react";
+import implantModel from "@/assets/images/stock/implant-model.jpg";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { cn } from "@/lib/utils";
 
-const links = [
-  ["/all-on-x-dental-implants", "All-on-X dental implants"],
-  ["/full-mouth-dental-implants", "Full-mouth dental implants"],
-  ["/implant-supported-dentures", "Implant-supported dentures"],
-  ["/dental-implant-consultation", "Implant consultation"],
+/* Tags and steps restate the dental implants page ("Who May Be a Candidate?" and
+   "How Implant Treatment Works"), so the home page adds no new clinical claims. */
+const tags = [
+  { label: "Gum health", pos: "left-[5%] top-[8%]" },
+  { label: "Bone quantity & quality", pos: "right-[5%] top-[24%]" },
+  { label: "Medical history", pos: "left-[5%] top-[46%]" },
+  { label: "Oral hygiene", pos: "right-[5%] top-[62%]" },
 ] as const;
 
-/** Navy feature for the practice's signature work: a real full-arch case + the All-on-X basics. */
-export function FullArchFeature() {
-  const page = getPage("all-on-x-dental-implants");
-  const basics = page?.topics.slice(0, 2) ?? [];
-  return (
-    <section className="deco deco-gold deco-arch-bl section theme-brand">
-      <div className="container-site grid grid-cols-12 items-center gap-x-grid gap-y-14">
-        <div className="col-span-5 max-bp1024:col-span-12 max-bp1024:mx-auto max-bp1024:w-full max-bp1024:max-w-lg">
-          <CaseFigure
-            item={caseById("full-arch-4")}
-            sizes="(max-width: 1023px) 92vw, 36vw"
-            frameClassName="rounded-[var(--radius-arch)]"
-          />
-        </div>
+const steps = [
+  "Consultation & exam",
+  "Imaging when needed",
+  "Individual plan",
+  "Implant placement",
+  "Healing period",
+  "Final restoration",
+] as const;
 
-        <div className="col-span-6 col-start-7 max-bp1024:col-span-12 max-bp1024:col-start-1">
-          <Eyebrow>Full-arch &amp; implant care</Eyebrow>
-          <h2 className="mt-5 type-h2">
-            When most teeth need replacing, <em>start with a plan</em>
-          </h2>
-          <div className="mt-10 flex flex-col gap-8">
-            {basics.map((t, i) => (
-              <div key={t.title} className="grid grid-cols-[3rem_1fr] gap-x-4">
+/**
+ * "Am I a good candidate for implants?" (as on the reference site). Left: an implant model
+ * photo with the evaluation factors pinned on it as tags (they drop below the photo on
+ * phones). Right: the question, the six treatment steps as a numbered index, and the CTA.
+ */
+export function FullArchFeature() {
+  return (
+    <section className="section theme-brand">
+      <div className="container-site grid grid-cols-12 items-center gap-x-grid gap-y-10">
+        <div className="col-span-6 max-bp1200:col-span-12">
+          <div className="relative overflow-hidden rounded-card bg-surface-2 theme-light">
+            <Image
+              src={implantModel}
+              alt="Model of a dental implant set in the jaw between two natural teeth"
+              sizes="(max-width: 1199px) 92vw, 46vw"
+              placeholder="blur"
+              className="aspect-[4/3] h-auto w-full object-cover max-bp576:aspect-[5/4]"
+              style={{ objectPosition: "55% 50%" }}
+            />
+            <ul aria-label="What your evaluation looks at" className="max-bp768:hidden">
+              {tags.map((t) => (
+                <li
+                  key={t.label}
+                  className={cn(
+                    "absolute flex items-center gap-2 rounded-full bg-canvas/95 py-2 pr-4 pl-2 text-small font-medium text-ink shadow-card",
+                    t.pos,
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className="grid size-6 place-items-center rounded-full bg-primary text-on-primary"
+                  >
+                    <Check className="size-3.5" />
+                  </span>
+                  {t.label}
+                </li>
+              ))}
+            </ul>
+            <p className="absolute right-[5%] bottom-[6%] left-[5%] max-w-sm rounded-card bg-primary p-4 text-small text-on-primary max-bp768:static max-bp768:max-w-none max-bp768:rounded-none">
+              <span className="block text-caption font-semibold tracking-[0.14em] text-accent uppercase">
+                Before an implant
+              </span>
+              <span className="mt-1 block">
+                Some patients need gum disease treatment or bone augmentation first.
+              </span>
+            </p>
+          </div>
+          <ul
+            aria-label="What your evaluation looks at"
+            className="mt-4 hidden flex-wrap gap-2 max-bp768:flex"
+          >
+            {tags.map((t) => (
+              <li
+                key={t.label}
+                className="flex items-center gap-2 rounded-full border border-line py-1.5 pr-3.5 pl-1.5 text-small text-ink"
+              >
                 <span
                   aria-hidden
-                  className="font-display text-h4 font-normal text-eyebrow italic tabular-nums"
+                  className="grid size-6 place-items-center rounded-full bg-accent text-primary"
                 >
-                  {String(i + 1).padStart(2, "0")}
+                  <Check className="size-3.5" />
                 </span>
-                <div>
-                  <h3 className="type-h4">{t.title}</h3>
-                  <p className="mt-2 type-body">{t.body[0]}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <ul className="mt-10 grid grid-cols-2 border-t border-line max-bp576:grid-cols-1">
-            {links.map(([href, label]) => (
-              <li key={href} className="border-b border-line">
-                <Link
-                  href={href}
-                  className="group flex min-h-13 items-center justify-between gap-3 pr-4 text-body text-ink"
-                >
-                  {label}
-                  <ArrowUpRight
-                    aria-hidden
-                    className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </Link>
+                {t.label}
               </li>
             ))}
           </ul>
-          <Button href="/all-on-x-dental-implants" className="mt-10" size="lg">
-            Learn about All-on-X
-          </Button>
+        </div>
+
+        <div className="col-span-6 col-start-7 pl-10 max-bp1400:pl-4 max-bp1200:col-span-12 max-bp1200:col-start-1 max-bp1200:pl-0">
+          <Eyebrow>Dental implants</Eyebrow>
+          <h2 className="mt-5 type-h2">
+            Am I a good candidate for <em>dental implants?</em>
+          </h2>
+          <p className="mt-5 type-body">
+            Your consultation looks at your gums, bone, medical history, medications, smoking, oral
+            hygiene and goals before any plan is made.
+          </p>
+
+          <ol className="mt-8 grid grid-cols-2 gap-x-grid border-t border-line max-bp481:grid-cols-1">
+            {steps.map((s, i) => (
+              <li
+                key={s}
+                className="flex min-h-14 items-center gap-4 border-b border-line text-body text-ink"
+              >
+                <span
+                  aria-hidden
+                  className="w-10 shrink-0 font-display text-h5 whitespace-nowrap text-heading-em italic tabular-nums"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {s}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 type-small">Treatment stages and timing vary.</p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/dental-implant-consultation">
+              Book a consultation <CalendarCheck aria-hidden />
+            </Button>
+            <Button href="/dental-implants" variant="outline">
+              About dental implants <ArrowUpRight aria-hidden />
+            </Button>
+          </div>
         </div>
       </div>
     </section>

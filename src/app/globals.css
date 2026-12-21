@@ -2,7 +2,7 @@
 @import "lenis/dist/lenis.css";
 
 /* ==========================================================================
-   Aura Dental Studio: design tokens
+   Aura Family & Implant Dentistry: design tokens
    One source of truth. Change brand values HERE; components only use the
    semantic roles (canvas, surface, ink, copy, muted, line, primary…), so a
    re-brand is a token edit, not a component hunt.
@@ -125,12 +125,12 @@
   --text-label--letter-spacing: 0.14em;
 
   /* ---------- Spacing (fluid) → py-section, px-gutter, gap-stack, gap-grid, h-header … ---------- */
-  --spacing-section: clamp(4rem, 3rem + 5vw, 9rem); /* 64→144px */
-  --spacing-section-sm: clamp(3rem, 2.4rem + 3vw, 6rem); /* 48→96px */
+  --spacing-section: clamp(3rem, 2.25rem + 3.5vw, 6rem); /* 48→96px */
+  --spacing-section-sm: clamp(2.5rem, 2rem + 2vw, 4.5rem); /* 40→72px */
   --spacing-gutter: clamp(1rem, 0.7rem + 1.5vw, 2.5rem); /* 16→40px */
   --spacing-stack: clamp(1.5rem, 1.2rem + 1.5vw, 3rem); /* 24→48px */
   --spacing-grid: clamp(1rem, 0.8rem + 1vw, 2rem); /* 16→32px */
-  --spacing-header: 4.5rem;
+  --spacing-header: 5rem;
 
   /* ---------- Containers → max-w-site, max-w-narrow ---------- */
   --container-site: 105rem; /* 1680px content width */
@@ -194,6 +194,23 @@
    Base: sensible defaults that prevent overflow, broken words and iOS zoom
    ========================================================================== */
 @layer base {
+  /* Pointer cursor on everything clickable (Tailwind v4's preflight resets buttons to default) */
+  a[href],
+  button,
+  summary,
+  label[for],
+  select,
+  [role="button"],
+  [role="tab"],
+  [role="link"],
+  input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]) {
+    cursor: pointer;
+  }
+  :is(button, select, input):disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -465,6 +482,119 @@
   from {
     opacity: 0;
     transform: translateY(0.75rem);
+  }
+}
+
+/* 404 stage (components/page/not-found-stage.tsx). Entrance runs in CSS from first paint, so it
+   needs no JS and never flashes; GSAP only adds the pointer lean and the click on other layers.
+   Transform/opacity only. Reduced motion: everything sits in its final state. */
+@media (prefers-reduced-motion: no-preference) {
+  .nf-digit {
+    animation: nf-rise 1.1s var(--ease-out-expo) 0.1s both;
+  }
+  .nf-socket-path {
+    animation: nf-fade 0.8s var(--ease-out-expo) 0.45s both;
+  }
+  .nf-drop {
+    animation: nf-drop 1.25s var(--ease-out-quint) 0.55s both;
+  }
+  .nf-float {
+    animation: nf-float 4.2s ease-in-out 1.8s infinite;
+  }
+  .nf-sparkle {
+    animation: nf-twinkle 2.6s ease-in-out infinite both;
+  }
+  .nf-hand {
+    animation: nf-tap 2.2s ease-in-out 2.2s infinite;
+  }
+  .nf-links > li {
+    animation: nf-up 0.9s var(--ease-out-expo) both;
+  }
+  .nf-links > li:nth-child(1) {
+    animation-delay: 0.9s;
+  }
+  .nf-links > li:nth-child(2) {
+    animation-delay: 1s;
+  }
+  .nf-links > li:nth-child(3) {
+    animation-delay: 1.1s;
+  }
+  .nf-links > li:nth-child(4) {
+    animation-delay: 1.2s;
+  }
+}
+@keyframes nf-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes nf-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nf-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+@keyframes nf-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-160%) rotate(-30deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(10%) rotate(8deg);
+  }
+  72% {
+    transform: translateY(-8%) rotate(-4deg);
+  }
+  86% {
+    transform: translateY(3%) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nf-float {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-6%) rotate(-4deg);
+  }
+  65% {
+    transform: translateY(-9%) rotate(5deg);
+  }
+}
+@keyframes nf-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.45) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+}
+@keyframes nf-tap {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  70% {
+    transform: translateY(-0.2rem) rotate(-8deg);
+  }
+  80% {
+    transform: translateY(0.05rem);
   }
 }
 
@@ -761,16 +891,14 @@
     content: "";
     position: absolute;
     z-index: -1;
-    top: 100%;
-    left: -25%;
-    width: 150%;
-    height: 300%;
-    border-radius: 50%;
+    inset: 0;
     background: var(--fx-fill);
-    transition: transform 0.65s var(--ease-out-expo);
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.55s var(--ease-out-expo);
   }
   :is(.chip-fx:hover, .chip-fx:focus-visible)::before {
-    transform: translateY(-75%);
+    transform: scaleY(1);
   }
   .chip-fx svg {
     transition: transform 0.45s var(--ease-out-expo);
@@ -881,5 +1009,54 @@
       left: auto;
       right: calc(var(--notch-size) / -2);
     }
+  }
+}
+
+/* The stacked logo needs a taller bar on desktop; phones keep the compact 4.5rem bar. */
+@media (max-width: 767px) {
+  :root {
+    --spacing-header: 4.5rem;
+  }
+}
+
+/* Mega menu (header.tsx MegaPanel): one category pane at a time. The hovered or focused rail
+   item shows its pane; with none active, the first category shows. display (not visibility)
+   is toggled so hidden panes never catch the pointer while the whole panel is closed. */
+.mega-pane {
+  display: none;
+}
+.mega-cat:is(:hover, :has(:focus-visible)) .mega-pane,
+.mega-rail:not(:has(.mega-cat:is(:hover, :has(:focus-visible)))) .mega-cat:first-child .mega-pane {
+  display: flex;
+  animation: mega-in 0.35s var(--ease-out-expo) both;
+}
+.mega-cat:is(:hover, :has(:focus-visible)) .mega-tab,
+.mega-rail:not(:has(.mega-cat:is(:hover, :has(:focus-visible)))) .mega-cat:first-child .mega-tab {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+}
+.mega-cat:is(:hover, :has(:focus-visible)) .mega-tab-icon,
+.mega-rail:not(:has(.mega-cat:is(:hover, :has(:focus-visible))))
+  .mega-cat:first-child
+  .mega-tab-icon {
+  color: var(--color-accent-700);
+}
+.mega-cat:is(:hover, :has(:focus-visible)) .mega-tab-count,
+.mega-rail:not(:has(.mega-cat:is(:hover, :has(:focus-visible))))
+  .mega-cat:first-child
+  .mega-tab-count {
+  background: var(--color-accent-100);
+  color: var(--color-accent-700);
+}
+@keyframes mega-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mega-cat .mega-pane {
+    animation: none;
   }
 }

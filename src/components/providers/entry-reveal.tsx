@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 /**
  * Site-wide entry animation (catalog M3 "everyday reveal", ScrollTrigger.batch): in every
- * <section> and the footer, each top-level block of the section's container (header, grid,
+ * <section> of the page (not the footer, which is always shown as is), each top-level block of the section's container (header, grid,
  * CTA row…) fades up as it scrolls into view. Children of an element marked
  * `data-reveal-stagger` (card grids, step lists) arrive one after another instead.
  *
@@ -31,7 +31,7 @@ export function EntryReveal() {
       const blocks: HTMLElement[] = [];
       const isInside = (el: Element) => blocks.some((b) => b !== el && b.contains(el));
 
-      document.querySelectorAll<HTMLElement>("main section, footer").forEach((section) => {
+      document.querySelectorAll<HTMLElement>("main section").forEach((section) => {
         if (isInside(section) || section.closest("[data-reveal-skip]")) return;
         const container = section.querySelector<HTMLElement>(".container-site") ?? section;
         const kids = (el: Element) => Array.from(el.children) as HTMLElement[];

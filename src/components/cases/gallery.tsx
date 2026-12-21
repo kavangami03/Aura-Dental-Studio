@@ -16,7 +16,11 @@ export function Gallery({ items }: { items: SmileCase[] }) {
 
   return (
     <div>
-      <div role="group" aria-label="Filter cases by treatment" className="flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Filter cases by treatment"
+        className="flex flex-wrap justify-center gap-2"
+      >
         {filters.map((f) => {
           const count = f === "all" ? items.length : items.filter((c) => c.category === f).length;
           return (

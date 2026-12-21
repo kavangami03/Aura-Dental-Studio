@@ -5,8 +5,9 @@ import logoLight from "@/assets/brand/aura-logo-light.png";
 import { cn } from "@/lib/utils";
 
 /**
- * The practice logo ("AURA / DENTAL STUDIO" with the gold smile). `tone="light"` is the cream
- * version for navy surfaces (footer). The width/height props set the 1x/2x srcset size; the
+ * The practice logo (tooth-and-implant mark, "AURA / FAMILY & IMPLANT / DENTISTRY"), cut from
+ * the client's artwork (docs/brand/aura-logo-client-original.jpg). `tone="light"` turns the
+ * navy parts cream for navy surfaces (footer). The width/height props set the 1x/2x srcset size; the
  * rendered height comes from the classes, and the width follows the logo's ratio.
  */
 export function Wordmark({
@@ -23,19 +24,19 @@ export function Wordmark({
   return (
     <Link
       href="/"
-      aria-label="Aura Dental Studio, home"
+      aria-label="Aura Family & Implant Dentistry, home"
       className={cn("inline-flex min-h-11 shrink-0 items-center", className)}
     >
       <Image
         src={tone === "light" ? logoLight : logo}
         alt=""
-        width={lg ? 222 : 144}
-        height={lg ? 80 : 52}
+        width={lg ? 250 : 177}
+        height={lg ? 90 : 64}
         loading="eager"
         quality={85}
         className={cn(
           "w-auto",
-          lg ? "h-20 max-bp576:h-16" : "h-[3.25rem] max-bp768:h-11 max-bp375:h-10",
+          lg ? "h-[5.625rem] max-bp576:h-[4.5rem]" : "h-16 max-bp768:h-[3.25rem] max-bp375:h-12",
         )}
       />
     </Link>

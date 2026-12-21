@@ -35,16 +35,16 @@ export type SiteConfig = {
 };
 
 export const site: SiteConfig = {
-  name: "Aura Dental Studio",
-  title: "Dentist in Feasterville, PA | Aura Dental Studio",
+  name: "Aura Family & Implant Dentistry",
+  title: "Family & Implant Dentist in Feasterville, PA | Aura",
   description:
-    "Aura Dental Studio in Feasterville, PA: family, cosmetic and implant dentistry, including All-on-X, Invisalign and emergency care.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://auradentalstudio.com",
+    "Aura Family & Implant Dentistry in Feasterville, PA: family, cosmetic and implant dentistry, including All-on-X, Invisalign and emergency care.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.auratrevosedental.com",
   lang: "en",
   locale: "en_US",
   contact: {
     phone: "(215) 357-1306",
-    email: "",
+    email: "info@auratrevosedental.com",
     address: "137 West Street Road, Feasterville, PA 19053",
   },
   location: {
@@ -58,7 +58,7 @@ export const site: SiteConfig = {
   },
   phoneHref: "tel:+12153571306",
   dentists: [
-    { name: "Dr. Aarti Lala", note: "Dentist at Aura Dental Studio" },
+    { name: "Dr. Aarti Lala", note: "Dentist at Aura Family & Implant Dentistry" },
     { name: "Dr. Krunal Patel, DDS", note: "Graduate of New York University College of Dentistry" },
   ],
   socials: [],

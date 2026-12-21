@@ -21,25 +21,25 @@ const services = [
 
 const highlights = ["New patients welcome", "Implants & All-on-X", "Family & emergency care"];
 
-const rail = [
+/** Three ways to start (the reference site's offer-card strip, without prices). */
+const rail: { k: string; v: string; href: string; cta: string; external?: boolean }[] = [
   {
-    k: "Visit us",
-    v: `${site.location.street}, ${site.location.city}`,
-    href: site.location.mapsUrl,
-    cta: "Get directions",
-    external: true,
-  },
-  {
-    k: "Emergency care",
-    v: "Tooth pain or a broken tooth?",
+    k: "Emergency visits",
+    v: "Tooth pain or a broken tooth? Call us first",
     href: "/emergency-dentist",
-    cta: "What to do now",
+    cta: "Emergency dentistry",
   },
   {
-    k: "Smile gallery",
-    v: "Real patient before & afters",
-    href: "/smile-gallery",
-    cta: "See the results",
+    k: "New patients",
+    v: "Checkups and cleanings for the whole family",
+    href: "/patient-information",
+    cta: "New patient information",
+  },
+  {
+    k: "Implant consultations",
+    v: "Find out if dental implants are right for you",
+    href: "/dental-implant-consultation",
+    cta: "About your consultation",
   },
 ];
 
@@ -49,6 +49,23 @@ const rail = [
  * into the panel through a long horizontal fade. On tablets and phones the photo drops below
  * the copy. The photo and the H1 are the LCP: priority, never animated.
  */
+/** Small gold tooth outline (echoes the logo mark) used between treatment names. */
+function ToothMark() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      className="size-[clamp(1.25rem,1rem+0.8vw,2rem)] shrink-0 text-accent"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinejoin="round"
+    >
+      <path d="M12 4.2c-1.6-1.3-4.3-1.9-6.2-.6C3.6 5 3.5 8 4.4 10.6c.8 2.3 1 4.6 1.4 7 .3 1.9.8 3.6 2 3.6 1.4 0 1.6-2.2 2-4 .3-1.4.9-2.6 2.2-2.6s1.9 1.2 2.2 2.6c.4 1.8.6 4 2 4 1.2 0 1.7-1.7 2-3.6.4-2.4.6-4.7 1.4-7 .9-2.6.8-5.6-1.4-7-1.9-1.3-4.6-.7-6.2.6z" />
+    </svg>
+  );
+}
+
 export function HomeHero() {
   const marquee = [...services, ...services];
 
@@ -57,16 +74,16 @@ export function HomeHero() {
       <div className="deco deco-smile-bl relative isolate overflow-hidden bg-canvas max-bp1200:flex max-bp1200:flex-col">
         <div className="relative container-site grid min-h-[clamp(36rem,calc(100svh-11rem),50rem)] grid-cols-12 items-center gap-x-grid py-[clamp(3.5rem,2rem+4vw,6.5rem)] max-bp1200:min-h-0 max-bp1200:pb-12">
           <div className="col-span-6 max-bp1400:col-span-7 max-bp1200:col-span-12 max-bp1200:max-w-[42rem]">
-            <Eyebrow>Aura Dental Studio · Feasterville, PA</Eyebrow>
+            <Eyebrow>Aura Family & Implant Dentistry · Feasterville, PA</Eyebrow>
             <h1 className="mt-6 max-w-[14ch] type-display">
-              Personalized dental care in{" "}
+              Dedicated family &amp; implant dentistry in{" "}
               <em className="underline decoration-accent decoration-[0.05em] underline-offset-[0.16em]">
                 Feasterville, PA
               </em>
             </h1>
             <p className="mt-7 type-lead max-w-[34rem]">
-              Gentle, modern care for every age, from routine cleanings to dental implants,
-              Invisalign and cosmetic dentistry, planned around you.
+              One practice for the whole family: checkups and cleanings, emergency care, cosmetic
+              dentistry and dental implants, planned around you.
             </p>
             <p className="mt-4 flex max-w-[34rem] flex-wrap items-center gap-x-2 gap-y-1 text-small text-copy italic">
               <Stethoscope aria-hidden className="size-4 text-eyebrow not-italic" />
@@ -89,7 +106,7 @@ export function HomeHero() {
                 size="lg"
                 className="[--face-bg:var(--color-surface)]"
               >
-                Explore our services <ArrowDown aria-hidden />
+                Our dental services <ArrowDown aria-hidden />
               </Button>
             </div>
             <ul className="mt-8 flex flex-wrap gap-2.5">
@@ -132,7 +149,7 @@ export function HomeHero() {
       </div>
 
       {/* Treatment strip along the foot of the hero */}
-      <div className="border-y border-line bg-surface py-[clamp(0.875rem,0.6rem+0.8vw,1.5rem)]">
+      <div className="border-y border-line bg-canvas py-[clamp(0.625rem,0.45rem+0.6vw,1.25rem)]">
         <nav aria-label="Popular treatments" className="flex overflow-hidden">
           <ul className="flex w-max shrink-0 items-center hover:[animation-play-state:paused] motion-safe:animate-marquee">
             {marquee.map(([href, label], i) => (
@@ -144,11 +161,15 @@ export function HomeHero() {
                 <Link
                   href={href}
                   tabIndex={i >= services.length ? -1 : undefined}
-                  className="px-[clamp(1rem,0.6rem+1.5vw,2.25rem)] font-display text-[clamp(1.25rem,1rem+1vw,2rem)] whitespace-nowrap text-ink italic transition-colors hover:text-heading-em"
+                  className={
+                    i % 2
+                      ? "px-[clamp(1rem,0.6rem+1.5vw,2.5rem)] font-display text-[clamp(1.75rem,1.2rem+2vw,3.5rem)] leading-[1.3] font-medium whitespace-nowrap text-transparent transition-colors duration-300 [-webkit-text-stroke:1px_var(--color-ink)] hover:text-accent hover:[-webkit-text-stroke-color:var(--color-accent)]"
+                      : "px-[clamp(1rem,0.6rem+1.5vw,2.5rem)] font-display text-[clamp(1.75rem,1.2rem+2vw,3.5rem)] leading-[1.3] font-medium whitespace-nowrap text-ink transition-colors duration-300 hover:text-accent-700"
+                  }
                 >
                   {label}
                 </Link>
-                <span aria-hidden className="size-1.5 rotate-45 bg-accent" />
+                <ToothMark />
               </li>
             ))}
           </ul>
@@ -167,9 +188,9 @@ export function HomeHero() {
               className="absolute -right-10 -bottom-6 -z-10 h-[130%] text-heading-em/30"
             />
             <span className="flex flex-col">
-              <span className="type-eyebrow">New patients welcome</span>
+              <span className="type-eyebrow">Schedule an appointment</span>
               <span className="mt-3 font-display text-h4 text-balance text-ink">
-                Book your visit <em className="text-heading-em">by phone</em>
+                Call our team <em className="text-heading-em">to book</em>
               </span>
             </span>
             <span className="flex items-center gap-4">

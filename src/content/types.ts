@@ -1,7 +1,7 @@
 /** One page of copy, as extracted from the client's prototype (see pages.ts). */
 export type PageContent = {
   slug: string;
-  /** <title> without the " | Aura Dental Studio" suffix (the layout template adds it). */
+  /** <title> without the " | Aura Family & Implant Dentistry" suffix (the layout template adds it). */
   metaTitle: string;
   metaDescription: string;
   /** Breadcrumb / short label. */

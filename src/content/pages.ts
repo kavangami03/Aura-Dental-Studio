@@ -6,18 +6,18 @@ import type { PageContent } from "./types";
 export const pages: PageContent[] = [
   {
     slug: "about",
-    metaTitle: "About Aura Dental Studio in Feasterville, PA",
+    metaTitle: "About Aura Family & Implant Dentistry in Feasterville, PA",
     metaDescription:
       "Learn about our patient-centered approach, dental services, and Feasterville location.",
-    crumb: "About Aura Dental Studio",
-    h1: "About Aura Dental Studio in Feasterville, PA",
+    crumb: "About Aura Family & Implant Dentistry",
+    h1: "About Aura Family & Implant Dentistry in Feasterville, PA",
     lead: "Learn about our patient-centered approach, dental services, and Feasterville location.",
     intro: null,
     topics: [
       {
-        title: "Understanding About Aura Dental Studio",
+        title: "Understanding About Aura Family & Implant Dentistry",
         body: [
-          "Learn about our patient-centered approach, dental services, and Feasterville location. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Learn about our patient-centered approach, dental services, and Feasterville location. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -94,7 +94,7 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "all-on-x-dental-implants",
@@ -214,7 +214,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Dental Education & Articles",
         body: [
-          "Explore dentist-reviewed patient education about oral health and treatments. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Explore dentist-reviewed patient education about oral health and treatments. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -291,16 +291,16 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "contact",
     metaTitle: "Contact & Appointments in Feasterville, PA",
     metaDescription:
-      "Contact Aura Dental Studio in Feasterville, PA to ask about dental appointments.",
+      "Contact Aura Family & Implant Dentistry in Feasterville, PA to ask about dental appointments.",
     crumb: "Contact & Appointments",
     h1: "Contact & Appointments in Feasterville, PA",
-    lead: "Contact Aura Dental Studio in Feasterville, PA to ask about dental appointments.",
+    lead: "Contact Aura Family & Implant Dentistry in Feasterville, PA to ask about dental appointments.",
     intro: null,
     topics: [
       {
@@ -365,13 +365,13 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "cosmetic-dentistry",
     metaTitle: "Cosmetic Dentistry in Feasterville, PA",
     metaDescription:
-      "Explore cosmetic dentistry in Feasterville, PA, including veneers, whitening, bonding and smile planning at Aura Dental Studio.",
+      "Explore cosmetic dentistry in Feasterville, PA, including veneers, whitening, bonding and smile planning at Aura Family & Implant Dentistry.",
     crumb: "Cosmetic Dentistry",
     h1: "Cosmetic Dentistry in Feasterville, PA",
     lead: "Thoughtful options for a smile that feels like you.",
@@ -598,7 +598,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Dental Exams & Cleanings",
         body: [
-          "Learn about preventive dental examinations, cleanings and individualized recall intervals. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Learn about preventive dental examinations, cleanings and individualized recall intervals. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -675,7 +675,7 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "dental-crowns",
@@ -689,7 +689,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Dental Crowns",
         body: [
-          "Learn how crowns restore damaged teeth and what treatment involves. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Learn how crowns restore damaged teeth and what treatment involves. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -766,7 +766,7 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "dental-implant-consultation",
@@ -780,7 +780,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Dental Implant Consultation",
         body: [
-          "Learn what happens at a dental implant evaluation and what questions to ask. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Learn what happens at a dental implant evaluation and what questions to ask. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -857,13 +857,13 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "dental-implants",
     metaTitle: "Dental Implants in Feasterville, PA",
     metaDescription:
-      "Learn about dental implants in Feasterville, PA: candidacy, procedure, healing, benefits, risks and costs. Contact Aura Dental Studio.",
+      "Learn about dental implants in Feasterville, PA: candidacy, procedure, healing, benefits, risks and costs. Contact Aura Family & Implant Dentistry.",
     crumb: "Dental Implants",
     h1: "Dental Implants in Feasterville, PA",
     lead: "Explore personalized options for replacing missing teeth.",
@@ -977,7 +977,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Dentures",
         body: [
-          "Compare conventional dentures and implant-retained replacement teeth. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Compare conventional dentures and implant-retained replacement teeth. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -1054,13 +1054,13 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "emergency-dentist",
     metaTitle: "Emergency Dentist in Feasterville, PA",
     metaDescription:
-      "Need an emergency dentist in Feasterville, PA? Learn what to do for tooth pain, swelling, broken teeth and dental injuries. Call Aura Dental Studio.",
+      "Need an emergency dentist in Feasterville, PA? Learn what to do for tooth pain, swelling, broken teeth and dental injuries. Call Aura Family & Implant Dentistry.",
     crumb: "Emergency Dentistry",
     h1: "Emergency Dentist in Feasterville, PA",
     lead: "Dental concerns deserve clear, timely guidance.",
@@ -1073,7 +1073,7 @@ export const pages: PageContent[] = [
       {
         title: "When Should You Call a Dentist?",
         body: [
-          "Severe tooth pain, a broken tooth, lost restoration, dental trauma, or swelling may require prompt assessment. Call Aura Dental Studio to discuss symptoms and current appointment availability; same-day appointments are not guaranteed.",
+          "Severe tooth pain, a broken tooth, lost restoration, dental trauma, or swelling may require prompt assessment. Call Aura Family & Implant Dentistry to discuss symptoms and current appointment availability; same-day appointments are not guaranteed.",
         ],
       },
       {
@@ -1174,7 +1174,7 @@ export const pages: PageContent[] = [
     slug: "family-dentistry",
     metaTitle: "Family Dentist in Feasterville, PA",
     metaDescription:
-      "Explore general and family dentistry in Feasterville, PA, including checkups, preventive care and restorative options at Aura Dental Studio.",
+      "Explore general and family dentistry in Feasterville, PA, including checkups, preventive care and restorative options at Aura Family & Implant Dentistry.",
     crumb: "General & Family Dentistry",
     h1: "Family Dentist in Feasterville, PA",
     lead: "Everyday dental care built around long-term health.",
@@ -1297,7 +1297,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Insurance & Financing",
         body: [
-          "Learn what to ask about dental insurance, payment options and treatment estimates. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Learn what to ask about dental insurance, payment options and treatment estimates. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -1374,7 +1374,7 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "full-mouth-dental-implants",
@@ -1495,7 +1495,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Implant-Supported Dentures",
         body: [
-          "Compare removable implant overdentures and other denture replacement options. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Compare removable implant overdentures and other denture replacement options. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -1572,7 +1572,7 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "invisalign",
@@ -1692,7 +1692,7 @@ export const pages: PageContent[] = [
     slug: "laser-dentistry",
     metaTitle: "Laser Dentistry in Feasterville, PA",
     metaDescription:
-      "Learn about dental laser technology, possible soft-tissue applications, benefits, limitations, and safety at Aura Dental Studio in Feasterville, PA.",
+      "Learn about dental laser technology, possible soft-tissue applications, benefits, limitations, and safety at Aura Family & Implant Dentistry in Feasterville, PA.",
     crumb: "Laser Dentistry",
     h1: "Laser Dentistry in Feasterville, PA",
     lead: "A precise approach to selected dental procedures, when clinically appropriate.",
@@ -1800,11 +1800,11 @@ export const pages: PageContent[] = [
   },
   {
     slug: "meet-our-dentists",
-    metaTitle: "Meet the Dentists at Aura Dental Studio",
+    metaTitle: "Meet the Dentists at Aura Family & Implant Dentistry",
     metaDescription:
-      "Meet Dr. Aarti Lala and Dr. Krunal Patel, DDS, at Aura Dental Studio in Feasterville, PA. Learn about our approach to personalized dentistry.",
+      "Meet Dr. Aarti Lala and Dr. Krunal Patel, DDS, at Aura Family & Implant Dentistry in Feasterville, PA. Learn about our approach to personalized dentistry.",
     crumb: "Meet Our Dentists",
-    h1: "Meet the Dentists at Aura Dental Studio",
+    h1: "Meet the Dentists at Aura Family & Implant Dentistry",
     lead: "Get to know the people behind your care.",
     intro: {
       eyebrow: "Personalized care, clear answers",
@@ -1820,7 +1820,7 @@ export const pages: PageContent[] = [
       },
       {
         title: "Dr. Aarti Lala",
-        body: ["Dr. Aarti Lala is a dentist at Aura Dental Studio."],
+        body: ["Dr. Aarti Lala is a dentist at Aura Family & Implant Dentistry."],
       },
       {
         title: "Dr. Krunal Patel, DDS",
@@ -1892,16 +1892,16 @@ export const pages: PageContent[] = [
     slug: "our-services",
     metaTitle: "Dental Services in Feasterville, PA",
     metaDescription:
-      "Explore general, cosmetic, implant and restorative dentistry at Aura Dental Studio.",
+      "Explore general, cosmetic, implant and restorative dentistry at Aura Family & Implant Dentistry.",
     crumb: "Dental Services",
     h1: "Dental Services in Feasterville, PA",
-    lead: "Explore general, cosmetic, implant and restorative dentistry at Aura Dental Studio.",
+    lead: "Explore general, cosmetic, implant and restorative dentistry at Aura Family & Implant Dentistry.",
     intro: null,
     topics: [
       {
         title: "Understanding Dental Services",
         body: [
-          "Explore general, cosmetic, implant and restorative dentistry at Aura Dental Studio. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Explore general, cosmetic, implant and restorative dentistry at Aura Family & Implant Dentistry. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -1978,7 +1978,7 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "patient-information",
@@ -1993,7 +1993,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding New Patient Information",
         body: [
-          "Prepare for your dental appointment, records, insurance questions and consultation. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Prepare for your dental appointment, records, insurance questions and consultation. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -2070,7 +2070,7 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "porcelain-veneers",
@@ -2085,7 +2085,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Porcelain Veneers",
         body: [
-          "Explore porcelain veneers, tooth preparation, alternatives, maintenance and cost factors. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Explore porcelain veneers, tooth preparation, alternatives, maintenance and cost factors. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -2162,7 +2162,7 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "root-canal-treatment",
@@ -2176,7 +2176,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Root Canal Treatment",
         body: [
-          "Understand root canal treatment, symptoms, recovery and alternatives. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Understand root canal treatment, symptoms, recovery and alternatives. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -2253,7 +2253,7 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "single-tooth-dental-implants",
@@ -2268,7 +2268,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Single-Tooth Dental Implants",
         body: [
-          "Learn about implant-supported crowns, healing, candidacy, alternatives and costs. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Learn about implant-supported crowns, healing, candidacy, alternatives and costs. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -2345,16 +2345,16 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "smile-gallery",
     metaTitle: "Smile Gallery in Feasterville, PA",
     metaDescription:
-      "Before and after photos of real Aura Dental Studio patients: implants, smile makeovers, crowns and whitening.",
+      "Before and after photos of real Aura Family & Implant Dentistry patients: implants, smile makeovers, crowns and whitening.",
     crumb: "Smile Gallery",
     h1: "Smile Gallery in Feasterville, PA",
-    lead: "Before and after photos of real Aura Dental Studio patients: implants, smile makeovers, crowns and whitening.",
+    lead: "Before and after photos of real Aura Family & Implant Dentistry patients: implants, smile makeovers, crowns and whitening.",
     intro: null,
     topics: [
       {
@@ -2425,7 +2425,7 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "teeth-whitening",
@@ -2440,7 +2440,7 @@ export const pages: PageContent[] = [
       {
         title: "Understanding Professional Teeth Whitening",
         body: [
-          "Learn about professional teeth whitening options, sensitivity and expected results. At Aura Dental Studio, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
+          "Learn about professional teeth whitening options, sensitivity and expected results. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
       },
       {
@@ -2517,13 +2517,13 @@ export const pages: PageContent[] = [
         a: "Coverage depends on your plan, exclusions and benefits.",
       },
     ],
-    ctaTitle: "Have Questions? Contact Aura Dental Studio",
+    ctaTitle: "Have Questions? Contact Aura Family & Implant Dentistry",
   },
   {
     slug: "tmj-treatment",
     metaTitle: "TMJ & Jaw Pain Evaluation in Feasterville, PA",
     metaDescription:
-      "Learn about TMJ disorders, jaw pain, clenching, diagnosis, conservative treatment, and consultation options at Aura Dental Studio.",
+      "Learn about TMJ disorders, jaw pain, clenching, diagnosis, conservative treatment, and consultation options at Aura Family & Implant Dentistry.",
     crumb: "TMJ & Jaw Pain",
     h1: "TMJ & Jaw Pain Evaluation in Feasterville, PA",
     lead: "Understand your jaw symptoms and explore appropriate, conservative treatment options.",

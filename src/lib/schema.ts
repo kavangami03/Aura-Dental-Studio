@@ -11,6 +11,7 @@ export function dentistSchema(): WithContext<Dentist> {
     name: site.name,
     url: site.url,
     telephone: "+1-215-357-1306",
+    email: site.contact.email,
     address: {
       "@type": "PostalAddress",
       streetAddress: l.street,

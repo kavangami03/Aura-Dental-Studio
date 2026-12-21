@@ -11,6 +11,7 @@ export function CaseFigure({
   frameClassName,
   caption = true,
   priority,
+  ratio,
 }: {
   item: SmileCase;
   sizes: string;
@@ -18,6 +19,8 @@ export function CaseFigure({
   frameClassName?: string;
   caption?: boolean;
   priority?: boolean;
+  /** Fixed frame ratio for compare sliders (see BeforeAfter). */
+  ratio?: string;
 }) {
   return (
     <figure className={cn("flex flex-col gap-3", className)}>
@@ -30,6 +33,7 @@ export function CaseFigure({
           sizes={sizes}
           priority={priority}
           align={item.align}
+          ratio={ratio}
           className={cn("rounded-card", frameClassName)}
         />
       ) : (

@@ -1,4 +1,4 @@
-# Aura Dental Studio
+# Aura Family & Implant Dentistry
 
 Next.js website scaffolded with **kavan-setup-nextjs** on 2026.
 
