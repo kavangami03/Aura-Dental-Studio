@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     // AVIF first (~20–30% smaller), WebP fallback. Photo quality 75–85 (kavan-performance budget).
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85],
+    // Source photos are at most 1800px wide, so larger sizes only add slow first-time
+    // conversions. Fewer sizes also means more visitors share the same cached files.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
   },
   experimental: {
     // Tree-shake barrel imports so only the icons / animation exports you use ship.

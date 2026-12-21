@@ -85,12 +85,12 @@ export default function ContactPage() {
                 <a
                   href={w.href}
                   {...(w.external ? { target: "_blank", rel: "noopener" } : {})}
-                  className="group flex h-full items-center gap-4 px-6 py-6 transition-colors duration-500 ease-out-expo hover:theme-brand max-bp576:px-5"
+                  className="group relative flex h-full flex-col items-start gap-4 px-6 py-6 transition-colors duration-500 ease-out-expo hover:theme-brand max-bp992:flex-row max-bp992:items-center max-bp576:flex-col max-bp576:items-start max-bp576:gap-3 max-bp576:px-5 max-bp576:py-5"
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent-soft text-eyebrow transition-colors duration-500 group-hover:bg-accent group-hover:text-on-accent">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent-soft text-eyebrow transition-colors duration-500 group-hover:bg-accent group-hover:text-on-accent max-bp576:size-10">
                     <w.icon aria-hidden className="size-5" />
                   </span>
-                  <span className="min-w-0 flex-1">
+                  <span className="w-full min-w-0 flex-1">
                     <span className="block type-eyebrow text-eyebrow">{w.label}</span>
                     <span
                       className={
@@ -105,7 +105,7 @@ export default function ContactPage() {
                   </span>
                   <ArrowUpRight
                     aria-hidden
-                    className="size-5 shrink-0 text-accent transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="absolute top-6 right-6 size-5 shrink-0 text-accent transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 max-bp992:static max-bp576:absolute max-bp576:top-5 max-bp576:right-5"
                   />
                 </a>
               </li>
