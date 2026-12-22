@@ -49,6 +49,9 @@ import fac2 from "@/assets/images/cases/full-arch-combined-2.jpg";
 import fac3 from "@/assets/images/cases/full-arch-combined-3.jpg";
 import fac4 from "@/assets/images/cases/full-arch-combined-4.jpg";
 import fac5 from "@/assets/images/cases/full-arch-combined-5.jpg";
+// makeover-combined-1/2/3: the client's collages carried a "PIC•COLLAGE" app watermark in the
+// bottom-right corner. It was cropped off (Dec 2026); the untouched files are kept outside the
+// project in "Aura Dental/watermarked-originals". Swap in clean originals if the client has them.
 import mkc1 from "@/assets/images/cases/makeover-combined-1.jpg";
 import mkc2 from "@/assets/images/cases/makeover-combined-2.jpg";
 import mkc3 from "@/assets/images/cases/makeover-combined-3.jpg";

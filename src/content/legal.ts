@@ -2,10 +2,14 @@ import { site } from "@/config/site";
 
 /**
  * Website legal pages: Privacy Policy, Accessibility Statement, Terms & Conditions.
- * DRAFTS written from what the site's code actually does (Dec 2026): no forms, no analytics,
- * no tracking pixels, no first-party cookies, no payments; contact is by phone, email link and
- * an embedded Google Maps map. Have the practice's attorney review before launch, and update
- * these pages whenever forms, analytics, booking or other tools are added.
+ * DRAFTS written from what the site's code actually does (Dec 2026): no analytics, no tracking
+ * pixels, no first-party cookies, no payments; contact is by phone, email link, an embedded
+ * Google Maps map and the Contact page's appointment request form. That form stores and sends
+ * nothing itself: it opens the visitor's own email app with the request written out to the
+ * practice inbox (components/page/contact-form.tsx).
+ * PENDING CLIENT APPROVAL: the "appointment request form" wording (Dec 22, 2026) must be approved
+ * by the practice, and the whole policy reviewed by its attorney, before launch. If the form is
+ * moved to a sending service, rewrite that section to name the service and how long it keeps data.
  */
 export type LegalPage = {
   slug: string;
@@ -16,7 +20,7 @@ export type LegalPage = {
   sections: { heading: string; body: string[] }[];
 };
 
-const UPDATED = "December 21, 2026";
+const UPDATED = "December 22, 2026";
 const name = site.name;
 const phone = site.contact.phone ?? "(215) 357-1306";
 const email = site.contact.email ?? "info@auratrevosedental.com";
@@ -27,7 +31,7 @@ const contactLines = [`${name}, ${address}.`, `Phone: ${phone}. Email: ${email}.
 const privacyPolicy: LegalPage = {
   slug: "privacy-policy",
   title: "Privacy Policy",
-  metaDescription: `How the ${name} website handles information: no forms, no tracking cookies and no sale of personal information. Health records follow our HIPAA notice.`,
+  metaDescription: `How the ${name} website handles information, including the appointment request form: no tracking cookies and no sale of personal information. Health records follow our HIPAA notice.`,
   updated: UPDATED,
   intro: `This policy explains what information is collected when you visit the ${name} website, how it is used and the choices you have. It covers this website only. It does not cover the dental care we provide in our office.`,
   sections: [
@@ -41,9 +45,10 @@ const privacyPolicy: LegalPage = {
     {
       heading: "Information you choose to send us",
       body: [
-        "This website does not have contact forms, appointment request forms, account logins, a patient portal, a newsletter sign-up or online payments. You do not need to give us any personal information to read it.",
-        "If you call us or email us using the phone number or email address on the site, we receive the information you choose to share, such as your name, phone number, email address and the reason you are getting in touch. We use it to answer you, to arrange appointments and to provide care.",
-        "Email is not a fully secure way to send information. Please do not send detailed health information, insurance numbers or payment details by email. Call the office instead and we will help you by phone or in person.",
+        "You do not need to give us any personal information to read this website. It has no account logins, patient portal, newsletter sign-up or online payments.",
+        "Our Contact page has an appointment request form. It asks for your name and phone number, and optionally your email address, whether you are a new or current patient, the reason for your visit, the best time to call you and a short message. When you press Send request, the website does not store or send this information. Instead, your own email app opens with your request written out to our office email address. Nothing reaches us unless you choose to send that email, and you can review or change it first.",
+        "If you send us a request this way, call us, or email us using the phone number or email address on the site, we receive the information you choose to share, such as your name, phone number, email address and the reason you are getting in touch. We use it to answer you, to arrange appointments and to provide care.",
+        "Email, including a request sent from our form, is not a fully secure way to send information. Please keep health details brief and do not send insurance numbers, payment details or detailed medical history by email. Call the office instead and we will help you by phone or in person.",
       ],
     },
     {
@@ -63,7 +68,7 @@ const privacyPolicy: LegalPage = {
     {
       heading: "How we use information",
       body: [
-        "We use the information described in this policy to respond to your calls and emails, to schedule and provide care, to run and protect the website, and to meet our legal obligations.",
+        "We use the information described in this policy to respond to your calls, emails and appointment requests, to schedule and provide care, to run and protect the website, and to meet our legal obligations.",
       ],
     },
     {
@@ -94,7 +99,7 @@ const privacyPolicy: LegalPage = {
     {
       heading: "Changes to this policy",
       body: [
-        "We may update this policy when the website changes, for example if we add online forms, booking or analytics. The date at the top of this page shows when it was last updated.",
+        "We may update this policy when the website changes, for example if we change how the appointment request form works, or add online booking or analytics. The date at the top of this page shows when it was last updated.",
       ],
     },
     {
