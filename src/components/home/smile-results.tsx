@@ -23,8 +23,8 @@ export function SmileResults() {
             Real patients, <em>real results</em>
           </h2>
           <p className="mt-5 max-w-2xl type-body">
-            Every photo here is an Aura Family & Implant Dentistry patient. Drag the handle on each
-            photo to compare before and after. Individual results vary.
+            Every photo here shows an Aura Family & Implant Dentistry patient. Drag the handle on
+            each photo to compare before and after. Individual results vary.
           </p>
         </div>
 

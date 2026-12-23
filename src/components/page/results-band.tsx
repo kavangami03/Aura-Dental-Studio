@@ -64,7 +64,7 @@ export function ResultsBand({
             variant="outline"
             className="mt-8 [--face-line:var(--color-line)]"
           >
-            See the smile gallery <ArrowRight aria-hidden />
+            See the Smile Gallery <ArrowRight aria-hidden />
           </Button>
         </div>
         <div

@@ -40,9 +40,9 @@ const reasons: Reason[] = [
   {
     icon: Images,
     title: "Results you can actually see",
-    text: "Our smile gallery shows real Aura patients before and after implant, makeover, crown and whitening treatment. Individual results vary.",
+    text: "Our Smile Gallery shows real Aura patients before and after implant, makeover, crown and whitening treatment. Individual results vary.",
     href: "/smile-gallery",
-    link: "Open the smile gallery",
+    link: "Open the Smile Gallery",
   },
 ];
 
@@ -102,7 +102,7 @@ export function WhyAura() {
           </h2>
           <p className="mt-5 max-w-2xl type-body">
             Choosing a dentist is about trust. Here is what you can expect from every visit to our
-            studio, whatever brings you in.
+            practice, whatever brings you in.
           </p>
         </div>
 

@@ -43,7 +43,7 @@ export function Gallery({ items }: { items: SmileCase[] }) {
         })}
       </div>
       <p className="sr-only" aria-live="polite">
-        Showing {shown.length} cases
+        Showing {shown.length} {shown.length === 1 ? "case" : "cases"}
       </p>
       <div className="mt-10 columns-4 gap-grid max-bp1400:columns-3 max-bp992:columns-2 max-bp576:columns-1">
         {shown.map((item) => (

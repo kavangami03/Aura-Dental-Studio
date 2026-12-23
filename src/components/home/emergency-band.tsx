@@ -104,7 +104,7 @@ export function EmergencyBand() {
           </div>
         </div>
 
-        <p className="mt-6 flex items-start justify-center gap-3 text-center text-small text-ink max-bp576:justify-start max-bp576:text-left max-bp576:text-body">
+        <p className="mt-6 flex items-start justify-center gap-3 text-center text-small text-ink max-bp768:text-body max-bp576:justify-start max-bp576:text-left">
           <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
           Trouble breathing or swallowing, uncontrolled bleeding, or fast-spreading swelling needs
           emergency medical care: call 911 or go to the nearest emergency room.

@@ -190,7 +190,7 @@ function TopicSplit({
                 <div>
                   <h3 className="type-h4">{t.title}</h3>
                   {t.body.map((para) => (
-                    <p key={para.slice(0, 40)} className="mt-3 max-w-[64ch] type-body">
+                    <p key={para.slice(0, 40)} className="mt-3 max-w-[62ch] type-body">
                       {para}
                     </p>
                   ))}
@@ -287,7 +287,7 @@ function TopicEditorial({
                   <h3 className="type-h4">{t.title}</h3>
                 </div>
                 {t.body.map((para) => (
-                  <p key={para.slice(0, 40)} className="mt-3 type-body">
+                  <p key={para.slice(0, 40)} className="mt-3 max-w-[64ch] type-body">
                     {para}
                   </p>
                 ))}

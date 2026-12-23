@@ -144,7 +144,7 @@ export const overviewPages: PageContent[] = [
         title: "How to Prepare for an Oral Surgery Procedure",
         body: [
           "Share your full health history, including medications, supplements and allergies, so your dentist can plan safely. If you are having sedation, follow the eating and drinking instructions exactly and arrange for a responsible adult to drive you home.",
-          "Stock up on soft foods, plan to rest for the rest of the day, and ask any questions before your appointment so you know what to expect.",
+          "Stock up on soft foods, plan to rest for the remainder of the day, and ask any questions before your appointment so you know what to expect.",
         ],
       },
       {
@@ -280,7 +280,7 @@ export const overviewPages: PageContent[] = [
     intro: {
       eyebrow: "Patient questions",
       title: "Answers Before You Book",
-      text: "It is natural to have questions before a dental visit, whether it is your first checkup in a while or you are weighing up a bigger treatment. Below are general answers to the questions we hear most often. Your dentist will always tailor advice to your own mouth and health.",
+      text: "It is natural to have questions before a dental visit, whether it is your first checkup in a while or you are weighing a bigger treatment. Below are general answers to the questions we hear most often. Your dentist will always tailor advice to your own mouth and health.",
     },
     topics: [
       {

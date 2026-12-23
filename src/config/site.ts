@@ -73,7 +73,7 @@ export const site: SiteConfig = {
       credentials: "DDS",
     },
     {
-      name: "Dr. Krunal Patel, DDS",
+      name: "Dr. Krunal Patel",
       slug: "dr-krunal-patel",
       note: "Graduate of New York University College of Dentistry",
       credentials: "DDS",

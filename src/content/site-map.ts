@@ -424,7 +424,7 @@ export const entries: PageEntry[] = [
     group: "patients",
     kind: "treatment",
     menuOnly: true,
-    hero: p(formsClipboard, "Person filling in a form on a clipboard"),
+    hero: p(formsClipboard, "Person filling out a form on a clipboard"),
   },
   {
     slug: "post-op-instructions",
@@ -955,7 +955,7 @@ export const mainNav: NavMenu[] = [
     promo: {
       before: "A practice for the",
       em: "whole family",
-      text: "Meet the people behind your care and see how we look after every visit.",
+      text: "Meet the people behind your care and see how we care for you at every visit.",
       cta: "About Aura",
     },
     // Grouped by section on desktop (each with a one-line note); a flat list on mobile.
@@ -975,7 +975,7 @@ export const mainNav: NavMenu[] = [
       note(link("about"), "Our practice", "Who we are and how we work"),
       note(link("office-tour"), "Our practice", "A look around our office"),
       note(link("community-involvement"), "Our practice", "Giving back in our community"),
-      note(link("testimonials"), "Stories & tips", "What patients say about us"),
+      note(link("testimonials"), "Stories & tips", "Reviews & patient stories"),
       note(link("blog"), "Stories & tips", "Dental tips and answers"),
     ],
   },
@@ -991,7 +991,7 @@ export const mainNav: NavMenu[] = [
     // Grouped by section on desktop (each with a one-line note); a flat list on mobile.
     items: [
       note(link("patient-information"), "Before your visit", "What to expect on your first visit"),
-      note(link("patient-forms"), "Before your visit", "Fill in your forms ahead of time"),
+      note(link("patient-forms"), "Before your visit", "Fill out your forms ahead of time"),
       note(link("contact"), "Before your visit", "Book, call or find our office"),
       note(link("financing"), "Costs & savings", "Insurance, payment and financing"),
       note(

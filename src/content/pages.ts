@@ -15,7 +15,7 @@ export const pages: PageContent[] = [
     intro: null,
     topics: [
       {
-        title: "Understanding About Aura Family & Implant Dentistry",
+        title: "About Aura Family & Implant Dentistry",
         body: [
           "Learn about our patient-centered approach, dental services, and Feasterville location. At Aura Family & Implant Dentistry, treatment decisions begin with understanding your concerns, evaluating your oral health, and reviewing appropriate options.",
         ],
@@ -125,7 +125,7 @@ export const pages: PageContent[] = [
       {
         title: "What Happens During Treatment?",
         body: [
-          "Care generally starts with consultation and 3D planning when indicated. Depending on the plan, treatment may include extractions, implant surgery, a provisional prosthesis, healing, and a definitive restoration.",
+          "Care generally starts with a consultation and 3D planning when indicated. Depending on the plan, treatment may include extractions, implant surgery, a provisional prosthesis, healing, and a definitive restoration.",
         ],
       },
       {
@@ -185,7 +185,7 @@ export const pages: PageContent[] = [
       },
       {
         q: "How long is recovery?",
-        a: "Initial recovery is often measured in days to weeks; final restoration may take longer.",
+        a: "Initial recovery is often measured in days to weeks; the final restoration may take longer.",
       },
       {
         q: "Can the bridge break?",
@@ -402,7 +402,7 @@ export const pages: PageContent[] = [
       {
         title: "Veneers, Whitening, or Bonding?",
         body: [
-          "Whitening may address certain stains; bonding may change small chips or contours; veneers may address more extensive aesthetic concerns but can require irreversible tooth preparation.",
+          "Whitening may address certain stains; bonding may repair small chips or change contours; veneers may address more extensive aesthetic concerns but can require irreversible tooth preparation.",
         ],
       },
       {
@@ -541,7 +541,7 @@ export const pages: PageContent[] = [
       },
       {
         href: "/meet-our-dentists",
-        label: "Meet the Dentists",
+        label: "Meet Our Dentists",
       },
     ],
     faqEyebrow: "Common questions",
@@ -680,7 +680,8 @@ export const pages: PageContent[] = [
   {
     slug: "dental-crowns",
     metaTitle: "Dental Crowns in Feasterville, PA",
-    metaDescription: "Learn how crowns restore damaged teeth and what treatment involves.",
+    metaDescription:
+      "Learn how dental crowns restore damaged teeth and what treatment involves at Aura Family & Implant Dentistry in Feasterville, PA.",
     crumb: "Dental Crowns",
     h1: "Dental Crowns in Feasterville, PA",
     lead: "Learn how crowns restore damaged teeth and what treatment involves.",
@@ -1079,13 +1080,13 @@ export const pages: PageContent[] = [
       {
         title: "Toothache or Swelling",
         body: [
-          "Tooth pain can have several causes. Avoid placing aspirin directly on gums. Facial swelling with fever, worsening infection, or difficulty swallowing or breathing needs urgent medical attention.",
+          "Tooth pain can have several causes. Avoid placing aspirin directly on the gums. Facial swelling with fever, worsening infection, or difficulty swallowing or breathing needs urgent medical attention.",
         ],
       },
       {
         title: "Knocked-Out Permanent Tooth",
         body: [
-          "Hold the tooth by the crown, not the root. If dirty, gently rinse briefly without scrubbing. If possible, reinsert it promptly; otherwise keep it in milk or an appropriate tooth-preservation solution and seek immediate dental care. Do not reinsert a baby tooth.",
+          "Hold the tooth by the crown, not the root. If it is dirty, rinse it gently and briefly without scrubbing. If possible, reinsert it promptly; otherwise keep it in milk or an appropriate tooth-preservation solution and seek immediate dental care. Do not reinsert a baby tooth.",
         ],
       },
       {
@@ -1161,7 +1162,7 @@ export const pages: PageContent[] = [
       },
       {
         q: "What if I have facial swelling and fever?",
-        a: "Seek prompt urgent medical or dental assessment; worsening swelling or breathing difficulty is an emergency.",
+        a: "Seek urgent medical or dental assessment; worsening swelling or breathing difficulty is an emergency.",
       },
       {
         q: "What if a permanent tooth is knocked out?",
@@ -1279,7 +1280,7 @@ export const pages: PageContent[] = [
       },
       {
         q: "When should a child first see a dentist?",
-        a: "The first visit is generally recommended by age one or within six months of the first tooth.",
+        a: "The first visit is generally recommended by age one or within six months after the first tooth appears.",
       },
     ],
     ctaTitle: "Let's Talk About Your Smile",
@@ -1457,7 +1458,7 @@ export const pages: PageContent[] = [
       },
       {
         q: "Can I eat normally afterward?",
-        a: "Diet restrictions during healing are common; final function varies.",
+        a: "Dietary restrictions during healing are common; final function varies.",
       },
       {
         q: "Will I need bone grafting?",
@@ -1603,7 +1604,7 @@ export const pages: PageContent[] = [
       {
         title: "What Does Treatment Involve?",
         body: [
-          "An examination, records or scans, and a personalized plan come first. Patients typically wear a sequence of aligners for prescribed hours per day, with progress checks and refinements as needed.",
+          "An examination, records or scans, and a personalized plan come first. Patients typically wear a sequence of aligners for the prescribed number of hours per day, with progress checks and refinements as needed.",
         ],
       },
       {
@@ -1773,7 +1774,7 @@ export const pages: PageContent[] = [
       },
       {
         q: "Can lasers treat gum disease?",
-        a: "Lasers may be used as adjuncts in selected care, but are not a universal replacement for standard treatment.",
+        a: "Lasers may be used as adjuncts in selected care but are not a universal replacement for standard treatment.",
       },
       {
         q: "Is laser treatment safe?",
@@ -1802,7 +1803,7 @@ export const pages: PageContent[] = [
     slug: "meet-our-dentists",
     metaTitle: "Meet the Dentists at Aura Family & Implant Dentistry",
     metaDescription:
-      "Meet Dr. Aarti Lala and Dr. Krunal Patel, DDS, at Aura Family & Implant Dentistry in Feasterville, PA. Learn about our approach to personalized dentistry.",
+      "Meet Dr. Aarti Lala and Dr. Krunal Patel at Aura Family & Implant Dentistry in Feasterville, PA. Learn about our approach to personalized dentistry.",
     crumb: "Meet Our Dentists",
     h1: "Meet the Dentists at Aura Family & Implant Dentistry",
     lead: "Get to know the people behind your care.",
@@ -1823,7 +1824,7 @@ export const pages: PageContent[] = [
         body: ["Dr. Aarti Lala is a dentist at Aura Family & Implant Dentistry."],
       },
       {
-        title: "Dr. Krunal Patel, DDS",
+        title: "Dr. Krunal Patel",
         body: ["Dr. Krunal Patel is a graduate of New York University College of Dentistry."],
       },
       {
@@ -2167,7 +2168,8 @@ export const pages: PageContent[] = [
   {
     slug: "root-canal-treatment",
     metaTitle: "Root Canal Treatment in Feasterville, PA",
-    metaDescription: "Understand root canal treatment, symptoms, recovery and alternatives.",
+    metaDescription:
+      "Understand root canal treatment, symptoms, recovery and alternatives at Aura Family & Implant Dentistry in Feasterville, PA.",
     crumb: "Root Canal Treatment",
     h1: "Root Canal Treatment in Feasterville, PA",
     lead: "Understand root canal treatment, symptoms, recovery and alternatives.",
@@ -2351,10 +2353,10 @@ export const pages: PageContent[] = [
     slug: "smile-gallery",
     metaTitle: "Smile Gallery in Feasterville, PA",
     metaDescription:
-      "Before and after photos of real Aura Family & Implant Dentistry patients: implants, smile makeovers, crowns and whitening.",
+      "Before-and-after photos of real Aura Family & Implant Dentistry patients: implants, smile makeovers, crowns and whitening.",
     crumb: "Smile Gallery",
     h1: "Smile Gallery in Feasterville, PA",
-    lead: "Before and after photos of real Aura Family & Implant Dentistry patients: implants, smile makeovers, crowns and whitening.",
+    lead: "Before-and-after photos of real Aura Family & Implant Dentistry patients: implants, smile makeovers, crowns and whitening.",
     intro: null,
     topics: [
       {

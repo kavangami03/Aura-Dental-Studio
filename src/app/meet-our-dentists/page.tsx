@@ -17,7 +17,7 @@ const entry = getEntry("meet-our-dentists")!;
 export const metadata = pageMetadata({
   title: page.metaTitle,
   description:
-    "Meet Dr. Aarti Lala and Dr. Krunal Patel, DDS, the dentists at Aura Family & Implant Dentistry in Feasterville, PA.",
+    "Meet Dr. Aarti Lala and Dr. Krunal Patel, the dentists at Aura Family & Implant Dentistry in Feasterville, PA.",
   path: "/meet-our-dentists",
 });
 

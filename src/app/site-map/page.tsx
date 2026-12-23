@@ -8,7 +8,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 
 export const metadata = pageMetadata({
   title: "Site Map",
-  description: `Every page on the ${site.name} website in Feasterville, PA: implant services, family, cosmetic and restorative dentistry, patient information and more.`,
+  description: `Every page on the ${site.name} website: implant services, family, cosmetic and restorative dentistry, patient information and more.`,
   path: "/site-map",
 });
 
@@ -29,7 +29,7 @@ export default function SiteMapPage() {
         <div className="container-site">
           <Breadcrumbs label="Site Map" path="/site-map" />
           <Eyebrow>{site.name}</Eyebrow>
-          <h1 className="mt-5 type-h1">Site map</h1>
+          <h1 className="mt-5 type-h1">Site Map</h1>
           <p className="mt-6 type-lead max-w-[40rem]">
             All {total} pages on our website, grouped the same way as the main menu.
           </p>

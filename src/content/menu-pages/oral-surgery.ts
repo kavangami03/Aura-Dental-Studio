@@ -152,7 +152,7 @@ export const oralSurgeryPages: PageContent[] = [
     faqs: [
       {
         q: "Can receded gums grow back on their own?",
-        a: "Gum tissue that has receded does not usually grow back by itself. Treatment can stop it getting worse, and a graft can cover exposed roots.",
+        a: "Gum tissue that has receded does not usually grow back by itself. Treatment can stop it from getting worse, and a graft can cover exposed roots.",
       },
       {
         q: "Does a gum graft hurt?",
@@ -221,7 +221,7 @@ export const oralSurgeryPages: PageContent[] = [
       {
         title: "Can Teeth Other Than Wisdom Teeth Be Impacted?",
         body: [
-          "Yes. The upper canines (eye teeth) are the next most common. Instead of removing them, the usual approach is to uncover the tooth and work with an orthodontist to guide it into place with braces.",
+          "Yes. The upper canines (eye teeth) are the next most common. Instead of removing an impacted canine, the usual approach is to uncover the tooth and work with an orthodontist to guide it into place with braces.",
         ],
       },
     ],
@@ -388,7 +388,7 @@ export const oralSurgeryPages: PageContent[] = [
       {
         title: "Side Effects and Recovery",
         body: [
-          "Drowsiness, a dry mouth, mild nausea or a headache can occur and usually pass within hours. Plan to rest for the rest of the day, avoid driving or making important decisions until the effects have fully worn off, and call the office if anything concerns you.",
+          "Drowsiness, a dry mouth, mild nausea or a headache can occur and usually pass within hours. Plan to rest for the remainder of the day, avoid driving or making important decisions until the effects have fully worn off, and call the office if anything concerns you.",
         ],
       },
     ],

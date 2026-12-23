@@ -131,7 +131,7 @@ export const aboutPatientPages: PageContent[] = [
       {
         title: "Working Together With Your Dentist",
         body: [
-          "Each role shares what they notice with the dentist, so your care is joined up. Your dentist makes the diagnosis and treatment recommendations, and the support team helps carry out the plan and keep you informed along the way.",
+          "Each role shares what they notice with the dentist, so your care is coordinated. Your dentist makes the diagnosis and treatment recommendations, and the support team helps carry out the plan and keep you informed along the way.",
         ],
       },
       {
@@ -200,7 +200,7 @@ export const aboutPatientPages: PageContent[] = [
       {
         title: "See Real Results in Our Smile Gallery",
         body: [
-          "Our Smile Gallery shows before and after photos of real cases. It is a good way to see the kinds of changes treatment can make.",
+          "Our Smile Gallery shows before-and-after photos of real cases. It is a good way to see the kinds of changes treatment can make.",
           "Every mouth is different, so results vary from person to person. Your dentist can talk with you about what is realistic for your own smile.",
         ],
       },
@@ -256,7 +256,7 @@ export const aboutPatientPages: PageContent[] = [
         title: "Where to Find Us",
         body: [
           "Our office is at 137 West Street Road, Feasterville, PA 19053. Entering the address into your map app is the easiest way to find us.",
-          "If you have any trouble finding the office on the day, call (215) 357-1306 and we will help guide you in.",
+          "If you have any trouble finding the office on the day of your visit, call (215) 357-1306 and we will help guide you in.",
         ],
       },
       {

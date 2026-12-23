@@ -31,7 +31,7 @@ const contactLines = [`${name}, ${address}.`, `Phone: ${phone}. Email: ${email}.
 const privacyPolicy: LegalPage = {
   slug: "privacy-policy",
   title: "Privacy Policy",
-  metaDescription: `How the ${name} website handles information, including the appointment request form: no tracking cookies and no sale of personal information. Health records follow our HIPAA notice.`,
+  metaDescription: `How the ${name} website handles information, including the appointment request form. No tracking cookies and no sale of personal information.`,
   updated: UPDATED,
   intro: `This policy explains what information is collected when you visit the ${name} website, how it is used and the choices you have. It covers this website only. It does not cover the dental care we provide in our office.`,
   sections: [
@@ -62,7 +62,7 @@ const privacyPolicy: LegalPage = {
       heading: "Cookies",
       body: [
         "This website does not set its own cookies.",
-        "Some pages, such as our contact page, show an embedded Google Maps map so you can find the office. When that map loads, Google may set its own cookies or collect information such as your IP address under Google's own privacy policy. We do not control or receive that information. You can block or delete cookies in your browser settings, and you can always find our address in plain text on the page instead of using the map.",
+        "Some pages, such as our Contact page, show an embedded Google Maps map so you can find the office. When that map loads, Google may set its own cookies or collect information such as your IP address under Google's own privacy policy. We do not control or receive that information. You can block or delete cookies in your browser settings, and you can always find our address in plain text on the page instead of using the map.",
       ],
     },
     {
@@ -131,10 +131,10 @@ const accessibility: LegalPage = {
         'Keyboard access: you can move through the site with a keyboard. A "Skip to main content" link appears first so you can jump past the menu, and links and buttons show a visible outline when they have keyboard focus. Menus open when you move into them with the Tab key.',
         "Text alternatives: meaningful images have text descriptions. Decorative images are hidden from screen readers so they do not add noise.",
         "Structure: pages use headings, landmarks and lists so screen readers can move around the content.",
-        "Colour and contrast: we chose text and background colours with contrast in mind, and we try not to rely on colour alone to share information.",
+        "Color and contrast: we chose text and background colors with contrast in mind, and we try not to rely on color alone to share information.",
         "Resizable text: text sizes are set in relative units, so you can zoom the page or increase text size in your browser. Body text is at least 16 pixels on phones.",
         "Reduced motion: if your device is set to reduce motion, the site turns off scroll animations, smooth scrolling and most other movement.",
-        "Before-and-after slider: the smile gallery comparison slider can be moved with the arrow keys as well as with a mouse or touch.",
+        "Before-and-after slider: the Smile Gallery comparison slider can be moved with the arrow keys as well as with a mouse or touch.",
       ],
     },
     {
@@ -241,7 +241,7 @@ const termsAndConditions: LegalPage = {
     {
       heading: "Governing law",
       body: [
-        "These terms are governed by the laws of the Commonwealth of Pennsylvania, without regard to its conflict of law rules. Any dispute about these terms or this website will be handled in the state or federal courts located in Pennsylvania.",
+        "These terms are governed by the laws of the Commonwealth of Pennsylvania, without regard to its conflict-of-laws rules. Any dispute about these terms or this website will be handled in the state or federal courts located in Pennsylvania.",
       ],
     },
     {

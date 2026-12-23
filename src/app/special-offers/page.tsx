@@ -12,7 +12,7 @@ const allConfirmed = offers.every((o) => o.confirmed);
 
 export const metadata = pageMetadata({
   title: "Special Offers in Feasterville, PA",
-  description: `Dental specials at ${site.name} in Feasterville, PA: new patient exam, X-rays and cleaning, emergency exams, take-home whitening and free consultations.`,
+  description: `Dental specials at ${site.name} in Feasterville, PA: new patient exam and cleaning, emergency exams, take-home whitening and free consultations.`,
   path: "/special-offers",
   // Kept out of search results until the practice confirms every offer (content/offers.ts).
   noindex: !allConfirmed,
@@ -103,7 +103,7 @@ export default function SpecialOffersPage() {
                   <Price value={featured.value} sign="text-copy" />
                 </span>
                 <div className="pb-1">
-                  <h3 className="type-h3">{featured.title}</h3>
+                  <h2 className="type-h3">{featured.title}</h2>
                   <p className="mt-1 type-small text-copy">{featured.valueNote}</p>
                 </div>
               </div>
@@ -155,7 +155,7 @@ export default function SpecialOffersPage() {
                   </span>
                 </div>
                 <div>
-                  <h3 className="type-h4">{o.title}</h3>
+                  <h2 className="type-h4">{o.title}</h2>
                   <p className="mt-2 type-body">{o.summary}</p>
                 </div>
                 <div className="max-bp1200:col-span-1 max-bp1200:col-start-2 max-bp1200:row-start-2 max-bp768:col-span-full max-bp768:col-start-1 max-bp768:row-start-auto">
@@ -178,7 +178,7 @@ export default function SpecialOffersPage() {
             ))}
           </ol>
 
-          <p className="mt-6 text-center type-small text-muted">
+          <p className="mt-6 text-center type-small text-muted max-bp768:text-body">
             Please mention the offer when you book, and call us to check that it applies to you.
           </p>
         </div>

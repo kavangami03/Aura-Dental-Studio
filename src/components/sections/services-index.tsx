@@ -55,7 +55,7 @@ export function ServicesIndex({
                     {String(items.length).padStart(2, "0")} pages
                   </span>
                 </div>
-                <p className="mt-3 type-small">{intro[key]}</p>
+                <p className="mt-3 type-small max-bp768:text-body">{intro[key]}</p>
                 <ul className="mt-6 border-t border-line">
                   {items.map((e) => (
                     <li key={e.slug} className="border-b border-line">

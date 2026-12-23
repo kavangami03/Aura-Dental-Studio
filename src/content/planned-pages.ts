@@ -10,7 +10,6 @@
  */
 export type PlannedPage = { slug: string; label: string };
 
-export const plannedPages: PlannedPage[] = [
-];
+export const plannedPages: PlannedPage[] = [];
 
 export const getPlanned = (slug: string) => plannedPages.find((p) => p.slug === slug);

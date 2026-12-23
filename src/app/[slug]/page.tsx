@@ -30,6 +30,8 @@ export function generateStaticParams() {
   return [...templateSlugs, ...plannedSlugs].map((slug) => ({ slug }));
 }
 
+const notFoundMeta: Metadata = { title: "Page not found", robots: { index: false } };
+
 export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const planned = getPlanned(slug);
@@ -43,7 +45,8 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
     });
   }
   const page = getPage(slug);
-  if (!page || !templateSlugs.includes(slug)) return {};
+  // Unknown slug: the page itself calls notFound() (real 404); here only the not-found title.
+  if (!page || !templateSlugs.includes(slug)) return notFoundMeta;
   return pageMetadata({
     title: page.metaTitle,
     description: page.metaDescription,

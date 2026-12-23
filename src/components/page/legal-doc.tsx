@@ -72,7 +72,7 @@ export function LegalDoc({ slug }: { slug: string }) {
                   <div>
                     <h2 className="type-h4">{s.heading}</h2>
                     {s.body.map((para) => (
-                      <p key={para.slice(0, 48)} className="mt-3 max-w-[70ch] type-body">
+                      <p key={para.slice(0, 48)} className="mt-3 max-w-[62ch] type-body">
                         {para}
                       </p>
                     ))}

@@ -128,7 +128,7 @@ export function Treatments() {
                     {s.title}
                   </Link>
                 </h3>
-                <p className="mt-2 type-small">{s.text}</p>
+                <p className="mt-2 type-small max-bp768:text-body">{s.text}</p>
                 <ul className="mt-5 border-t border-line">
                   {s.links.map(([href, label]) => (
                     <li key={href} className="border-b border-line">

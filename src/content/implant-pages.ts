@@ -47,7 +47,7 @@ export const implantPages: PageContent[] = [
       {
         title: "Why Patients Consider All-on-4",
         body: [
-          "Compared with a removable denture, a fixed arch does not slip, needs no adhesive and leaves the roof of the mouth uncovered. Implants also put chewing forces into the jawbone, which can help slow the bone loss that follows tooth loss and supports the shape of the face.",
+          "Compared with a removable denture, a fixed arch does not slip, needs no adhesive and leaves the roof of the mouth uncovered. Implants also put chewing forces into the jawbone, which can help slow the bone loss that follows tooth loss and support the shape of the face.",
           "Using four implants per arch can mean fewer surgical sites than plans that use more implants. Your dentist will explain whether four or more implants suit your bone and bite.",
         ],
       },
@@ -121,7 +121,7 @@ export const implantPages: PageContent[] = [
         ],
       },
       {
-        title: "Is All-on-X a Good Option for Older Adults or Bone Loss?",
+        title: "Is All-on-X a Good Option for Older Adults or People With Bone Loss?",
         body: [
           "Age alone is not a barrier; overall health and healing matter more. All-on-X is often considered by people who have worn dentures for years and lost bone, because the implants can be positioned where bone remains. A 3D scan and consultation show whether it suits you or whether grafting is needed.",
         ],
@@ -308,7 +308,7 @@ export const implantPages: PageContent[] = [
       {
         title: "Dentures to Replace Missing Teeth",
         body: [
-          "A denture is a set of custom-made replacement teeth on a gum-colored base. It is shaped to fit your mouth and the shade and shape of the teeth are chosen to suit your face.",
+          "A denture is a set of custom-made replacement teeth on a gum-colored base. It is shaped to fit your mouth, and the shade and shape of the teeth are chosen to suit your face.",
         ],
       },
       {
@@ -459,7 +459,7 @@ export const implantPages: PageContent[] = [
       {
         title: "Advantages Over Traditional Dentures",
         body: [
-          "The teeth stay in place without adhesive, the palate is left uncovered, and chewing is much closer to natural teeth. Because implants load the jawbone, they also help slow the bone loss that loosens dentures over time.",
+          "The teeth stay in place without adhesive, the palate is left uncovered, and chewing feels much closer to chewing with natural teeth. Because implants load the jawbone, they also help slow the bone loss that loosens dentures over time.",
         ],
       },
       {
@@ -529,7 +529,7 @@ export const implantPages: PageContent[] = [
     slug: "implant-restoration",
     metaTitle: "Implant Restoration in Feasterville, PA",
     metaDescription:
-      "Implant restoration in Feasterville, PA: the crown, bridge or denture on top of an implant, timing, screw-retained vs cemented, care and preventing failure.",
+      "Implant restoration in Feasterville, PA: the crown, bridge or denture on top of an implant, timing, screw-retained vs. cemented, care and preventing failure.",
     crumb: "Implant Restoration",
     h1: "Implant Restoration in Feasterville, PA",
     lead: "The final teeth that attach to your dental implants.",

@@ -28,7 +28,7 @@ export const familyRestorativePages: PageContent[] = [
         title: "What Is Pediatric Dentistry?",
         body: [
           "Pediatric dentistry is dental care for infants, children and teens. It covers checkups, cleanings and treatment, and it also watches how the teeth, jaws and bite develop as a child grows.",
-          "Baby teeth matter even though they fall out. They help children chew and speak clearly, and they hold space for the adult teeth underneath. Many family dentists see children as part of routine care, and a dentist may refer to a pediatric specialist when a child needs it.",
+          "Baby teeth matter even though they fall out. They help children chew and speak clearly, and they hold space for the adult teeth underneath. Many family dentists see children as part of routine care, and a dentist may refer a child to a pediatric specialist when needed.",
         ],
       },
       {
@@ -55,7 +55,7 @@ export const familyRestorativePages: PageContent[] = [
       {
         title: "How Can I Make Dental Visits Less Scary for My Child?",
         body: [
-          "Talk about the dentist in a calm, positive way, and avoid words like hurt, needle or pain. Picture books and pretend play with a toothbrush can help a young child know what to expect.",
+          'Talk about the dentist in a calm, positive way, and avoid words like "hurt," "needle" or "pain." Picture books and pretend play with a toothbrush can help a young child know what to expect.',
           "Choose a time of day when your child is usually rested, bring a favorite toy if it helps, and praise them for trying, not only for sitting still. Let us know ahead of time about any fears or special needs so we can plan the visit with you.",
         ],
       },
@@ -145,7 +145,7 @@ export const familyRestorativePages: PageContent[] = [
         title: "How Does Dental Insurance Fit In?",
         body: [
           "Most dental plans have an annual maximum, which is the most the plan will pay in a benefit year. Many also have a deductible, cover different types of care at different percentages, and may include waiting periods or limits on how often a service is covered.",
-          "For larger treatment, a pre-treatment estimate from your insurer can show what the plan expects to pay before you begin. Ask our team how your benefits may apply to your plan, and see our financing page for ways to spread out the cost of care.",
+          "For larger treatment, a pre-treatment estimate from your insurer can show what the plan expects to pay before you begin. Ask our team how your benefits may apply to your treatment plan, and see our financing page for ways to spread out the cost of care.",
         ],
       },
       {
@@ -575,7 +575,7 @@ export const familyRestorativePages: PageContent[] = [
       {
         title: "What Is Mercury-Free Dentistry?",
         body: [
-          "Mercury-free dentistry means repairing teeth with materials that do not contain amalgam. Common options include composite resin, glass ionomer and porcelain or other ceramics.",
+          "Mercury-free dentistry means repairing teeth with materials that do not contain mercury. Common options include composite resin, glass ionomer and porcelain or other ceramics.",
           "Tooth-colored materials blend in with your smile, and bonded materials can often be placed with less removal of healthy tooth structure. Ask our team which materials we use and which suit your tooth.",
         ],
       },
@@ -610,7 +610,7 @@ export const familyRestorativePages: PageContent[] = [
     faqs: [
       {
         q: "Do all silver fillings contain mercury?",
-        a: "Yes. Silver-colored amalgam fillings contain mercury bound with other metals, typically making up about half of the material.",
+        a: "Yes. Silver-colored amalgam fillings contain mercury bound with other metals; the mercury typically makes up about half of the material.",
       },
       {
         q: "Should I remove my amalgam fillings to protect my health?",

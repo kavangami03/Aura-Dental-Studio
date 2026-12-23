@@ -24,14 +24,14 @@ export default function SmileGalleryPage() {
         entry={entry}
         page={{
           ...page,
-          lead: "Real before-and-after photos of patients of our practice, from full-arch implants to smile makeovers and whitening.",
+          lead: "Real before-and-after photos of patients treated at our practice, from full-arch implants to smile makeovers and whitening.",
         }}
         jumps={[{ href: "#gallery", label: "Browse cases" }]}
       />
       <section id="gallery" className="scroll-mt-header border-t border-line section">
         <div className="container-site">
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <Eyebrow center>Real patient stories</Eyebrow>
+            <Eyebrow center>Real patient results</Eyebrow>
             <h2 className="mt-5 type-h2">
               Every case is a <em>real patient</em>
             </h2>

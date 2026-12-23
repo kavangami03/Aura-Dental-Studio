@@ -313,7 +313,7 @@ function MegaPanel({ menu, groups }: { menu: NavMenu; groups: NavGroup[] }) {
           <path d="M10 260V100a90 90 0 0 1 180 0v160" />
           <path d="M45 260V105a55 55 0 0 1 110 0v155" />
         </svg>
-        <p className="relative type-eyebrow">Aura Family & Implant</p>
+        <p className="relative type-eyebrow">{site.name}</p>
         <p className="relative mt-3 font-display text-h4 leading-tight text-ink">
           One practice for the <em className="text-heading-em">whole family</em>
         </p>

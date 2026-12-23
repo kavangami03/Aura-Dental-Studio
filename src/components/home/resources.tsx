@@ -37,7 +37,7 @@ const items: {
     href: "/blog",
     tag: "Dental blog",
     title: "Patient education, in plain language",
-    text: "Dentist-reviewed articles on oral health, treatment options and caring for your smile at home.",
+    text: "Articles on oral health, treatment options and caring for your smile at home.",
     img: blogCheckup,
     alt: "Patient relaxing during a dental checkup",
     position: "50% 50%",

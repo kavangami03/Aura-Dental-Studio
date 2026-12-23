@@ -19,7 +19,8 @@ type PageMeta = {
  */
 export function pageMetadata({ title, description, path, image, noindex }: PageMeta): Metadata {
   return {
-    title,
+    // A title that already names the practice skips the " | Site Name" template (no doubled brand).
+    title: title.includes(site.name) ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

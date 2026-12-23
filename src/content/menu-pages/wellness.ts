@@ -796,7 +796,7 @@ export const wellnessPages: PageContent[] = [
       {
         title: "Are There Different Types of Night Guards?",
         body: [
-          "Guards vary in material, thickness and coverage. Most cover all the teeth on one arch. Some smaller designs cover only the front teeth, which may suit certain patients but are not right for everyone.",
+          "Guards vary in material, thickness and coverage. Most cover all the teeth on one arch. Some smaller designs cover only the front teeth; these may suit certain patients but are not right for everyone.",
           "Your dentist will recommend a design based on your bite, whether you mainly grind or clench, and any jaw symptoms you have.",
         ],
       },
@@ -1133,7 +1133,7 @@ export const wellnessPages: PageContent[] = [
       {
         title: "What Are the Drawbacks?",
         body: [
-          "The main drawback is that SDF permanently stains the decayed part of the tooth dark or black. Healthy enamel is not stained, but the darkening can be noticeable on front teeth. It can also temporarily stain skin or gums and leaves a metallic taste for a short time.",
+          "The main drawback is that SDF permanently stains the decayed part of the tooth dark or black. Healthy enamel is not stained, but the darkening can be noticeable on front teeth. It can also temporarily stain skin or gums and can leave a metallic taste for a short time.",
           "In some cases, a tooth-colored filling can be placed over the treated area later.",
         ],
       },

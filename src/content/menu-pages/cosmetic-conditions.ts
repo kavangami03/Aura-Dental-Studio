@@ -622,7 +622,7 @@ export const cosmeticConditionPages: PageContent[] = [
       {
         title: "What Is an Underbite?",
         body: [
-          "An underbite means the lower front teeth close in front of the upper front teeth. It may be mild, with only the teeth out of position, or more pronounced when the lower jaw is larger or further forward than the upper jaw.",
+          "An underbite means the lower front teeth close in front of the upper front teeth. It may be mild, with only the teeth out of position, or more pronounced when the lower jaw is larger or farther forward than the upper jaw.",
         ],
       },
       {

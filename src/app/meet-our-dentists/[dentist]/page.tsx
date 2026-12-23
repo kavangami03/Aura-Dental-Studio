@@ -14,6 +14,10 @@ import { Eyebrow } from "@/components/ui/eyebrow";
  * confirmed (site.dentists): name, credentials, education when known. A portrait and a written
  * biography replace the monogram and the fact list once the practice sends them.
  */
+/** Unknown dentist slugs must answer with a real 404 status (not a streamed 200), so this route
+ * renders before streaming, like the [slug] pages. */
+export const instant = false;
+
 export function generateStaticParams() {
   return site.dentists.map((d) => ({ dentist: d.slug }));
 }
@@ -31,7 +35,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/meet-our-dentists/[dentist]">): Promise<Metadata> {
   const d = find((await params).dentist);
-  if (!d) return {};
+  if (!d) return { title: "Page not found", robots: { index: false } };
   return pageMetadata({
     title: `${shortName(d.name)}, ${d.credentials} | Dentist in Feasterville, PA`,
     description: `Meet ${shortName(d.name)}, ${d.credentials}, a dentist at ${site.name} in Feasterville, PA. Call ${site.contact.phone} to book a visit.`,
